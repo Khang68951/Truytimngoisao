@@ -77,12 +77,26 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 #setup #go{background:linear-gradient(#ff6a7a,#d7263d);color:#fff;flex:1 1 100%;font-size:19px;text-shadow:0 2px 0 #8f1d2b}
 */
 .score-entry{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:min(680px,96vw);pointer-events:auto}
-.score-entry select,.score-entry input,.score-entry button{font:700 17px "Baloo 2",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:48px}
-.score-entry select,.score-entry input{flex:1 1 140px;max-width:220px}
+.score-entry input,.score-entry button{font:700 17px "Baloo 2",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:48px}
+.score-entry input{flex:1 1 180px;max-width:260px}
 .score-entry button{background:linear-gradient(#ffe07a,var(--gold));cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 .score-entry button:active{transform:translateY(3px);box-shadow:none}
 .score-entry :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (max-width:560px){.score-entry select,.score-entry input,.score-entry button{font-size:15px;min-height:44px;padding:4px 8px}}
+@media (max-width:560px){.score-entry input,.score-entry button{font-size:15px;min-height:44px;padding:4px 8px}}
+.chip.on{transform:translateY(-3px) scale(1.05);box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--gold),0 0 18px #ffc93c99}
+.setup-overlay{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#0b122640,#0b1226b0);padding:16px;z-index:5}
+.setup-overlay[hidden]{display:none}
+.setup-card{width:min(390px,100%);background:linear-gradient(#fff,#f8f5ff);border:6px solid var(--red);border-radius:22px;padding:18px;box-shadow:0 0 0 3px var(--ink),0 12px 30px #0009;pointer-events:auto}
+.setup-card h2{margin:0;font-size:26px}
+.setup-card p{margin:6px 0 12px;color:#5b5370}
+.setup-teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.setup-teams button,.setup-actions button{font:700 16px "Baloo 2",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:5px 10px;min-height:44px;cursor:pointer}
+.setup-teams button.on{background:#fff3cf;box-shadow:0 0 0 3px var(--gold)}
+.setup-order{margin:0 0 12px;padding-left:28px;display:grid;gap:4px}
+.setup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.setup-actions button{flex:1}
+.setup-actions #go{background:linear-gradient(#ff6a7a,#d7263d);color:#fff;flex-basis:100%}
+.setup-error{min-height:1em;color:#c8102e;font-weight:700}
 .hint{font-size:13px;color:#fff;background:#0b122680;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #ffffff26;border-radius:99px;padding:1px 12px}
 #snd{position:fixed;right:14px;bottom:14px;z-index:4;width:48px;height:48px;border-radius:50%;background:linear-gradient(#fff,#efebf8);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 #snd:active{transform:translateY(3px);box-shadow:none}
@@ -104,16 +118,15 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 <body>
 <div id="load"><div class="ld"><div class="ls" aria-hidden="true">★</div><div>Đang xếp bàn cờ…</div></div></div>
 <div id="ui">
- <div class="top"><h1>Truy tìm ngôi sao<span class="st" aria-hidden="true">★</span><small>Nhập điểm đã tính sẵn cho từng đội</small></h1><div class="chips" id="chips"></div></div>
+ <div class="top"><h1>Truy tìm ngôi sao<span class="st" aria-hidden="true">★</span><small>Nhập điểm đã tính sẵn để quân cờ di chuyển</small></h1><div class="chips" id="chips"></div></div>
  <div class="bot"><div id="msg" aria-live="polite">Đang chuẩn bị…</div>
   <!-- [DISABLED] In-game Dice & Rules controls
   <button id="roll">Đổ xí ngầu</button>
   <div class="hint"><span class="m">mỗi vòng chọn lại thứ tự đi · kéo để xoay bàn cờ · lăn chuột để zoom · phím cách để đổ</span><span class="t">kéo để xoay · chụm hai ngón để zoom</span></div>
   -->
   <div class="score-entry" aria-label="Nhập điểm thủ công">
-   <select id="score-team" aria-label="Chọn đội"></select>
-   <input id="score-value" type="number" step="any" inputmode="decimal" aria-label="Điểm cần cộng" placeholder="Nhập điểm">
-   <button id="add-score" type="button">Cộng điểm</button>
+   <input id="score-value" type="number" step="1" inputmode="numeric" aria-label="Điểm của lượt" placeholder="Nhập số điểm" disabled>
+   <button id="add-score" type="button" disabled>Nhập điểm</button>
   </div>
   <div class="hint">Kéo để xoay bàn cờ · lăn chuột hoặc chụm hai ngón để zoom</div>
  </div>
@@ -125,6 +138,16 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 <!-- [DISABLED] Automatic turn-order and Rules UI
 <div id="setup" hidden><div class="card" role="dialog" aria-labelledby="sh"><h2 id="sh">Vòng 1: chọn thứ tự đi</h2><p>Bấm lần lượt vào các đội: đội bấm trước sẽ đi trước. Bấm lại để bỏ chọn.</p><div id="teams"></div><ol id="ord"></ol><div class="row"><button id="shuf">Xáo ngẫu nhiên</button><button id="clr">Chọn lại</button><button id="go">Bắt đầu vòng 1</button></div><p id="err" role="alert"></p></div></div>
 -->
+<div id="setup" class="setup-overlay" hidden>
+ <div class="setup-card" role="dialog" aria-labelledby="sh">
+  <h2 id="sh">Vòng 1: chọn thứ tự đi</h2>
+  <p>Chọn thứ tự lượt đi cho các đội. Hãy nhập số điểm đã tính sẵn ở mỗi lượt.</p>
+  <div id="teams" class="setup-teams"></div>
+  <ol id="ord" class="setup-order"></ol>
+  <div class="setup-actions"><button id="shuf" type="button">Xáo thứ tự</button><button id="clr" type="button">Chọn lại</button><button id="go" type="button">Bắt đầu vòng 1</button></div>
+  <p id="err" class="setup-error" role="alert"></p>
+ </div>
+</div>
 <script type="module">
 import * as THREE from 'three';
 /* [DISABLED] In-game dice physics dependency
@@ -148,6 +171,7 @@ let order=[0,1,2,3],ti=0,round=1,pendingNew=true,toks=null,started=false;
 const RULE=['2 xí ngầu','2 xí ngầu, trừ 1','1 xí ngầu','1 xí ngầu'],SHORT=['⚄⚄','⚄⚄ −1','⚄','⚄'];let pick=[];
 */
 let toks=null;
+let order=[0,1,2,3],ti=0,round=1,pendingNew=true,started=false,turn=0,busy=false,over=false,pick=[];
 const scores=P.map(()=>0);
 const hex=i=>'#'+P[i].c.toString(16).padStart(6,'0');
 /* [DISABLED] In-game progress and automatic turn/rule display
@@ -155,8 +179,10 @@ const pct=i=>toks?(toks[i].home?100:Math.round(toks[i].pos/(N-1)*100)):0;
 function renderChips(){$('#chips').innerHTML=`<div class="chip rd">Vòng ${round}</div>`+order.map((i,k)=>`<div class="chip" id="c${i}"><i style="background:${hex(i)}"></i>${k+1}. ${P[i].n} <b>${SHORT[k]}</b><span class="bar"><span id="p${i}" style="background:${hex(i)};width:${pct(i)}%"></span></span><b id="s${i}">${toks?toks[i].pos:0}/24</b></div>`).join('')}
 function setProg(i){$('#s'+i).textContent=toks[i].home?'★ về hang':`${toks[i].pos}/24`;$('#p'+i).style.width=pct(i)+'%'}
 */
-function renderChips(){$('#chips').innerHTML=P.map((p,i)=>`<div class="chip"><i style="background:${hex(i)}"></i>${p.n}<b>${scores[i]} điểm</b></div>`).join('')}
-$('#score-team').innerHTML=P.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+function renderChips(){
+ $('#chips').innerHTML=`<div class="chip rd">Vòng ${round}</div>`+P.map((p,i)=>`<div class="chip${started&&!over&&i===turn?' on':''}" id="c${i}"><i style="background:${hex(i)}"></i>${p.n}<b>${scores[i]} điểm</b></div>`).join('');
+ if(toks)toks.forEach((t,i)=>{t.ring.visible=started&&!over&&i===turn});
+}
 renderChips();
 
 /* ---------- renderer + post-processing ---------- */
@@ -405,7 +431,9 @@ const SFX={
  ice:()=>{tone(1100,.55,'triangle',.07,240);noise(.5,.07,3200,.8,0,'highpass')},
  */
  turn:()=>{tone(988,.45,'sine',.06);tone(1480,.55,'sine',.035,null,.05)},
- /* [DISABLED] Automatic win celebration sound
+ pop:()=>{noise(.35,.22,450,.6,0,'lowpass');noise(.7,.05,5200,.6,.06,'highpass')},
+ win:()=>[[0,0],[4,.14],[7,.28],[12,.42],[9,.62],[12,.76],[16,.9],[19,1.1]].forEach(([x,t])=>{tone(523*st(x),.5,'triangle',.09,null,t);tone(523*st(x-12),.5,'sine',.05,null,t)}),
+ /* [DISABLED] Previous duplicate celebration sound code
  pop:()=>{noise(.35,.22,450,.6,0,'lowpass');noise(.7,.05,5200,.6,.06,'highpass')},
  win:()=>[[0,0],[4,.14],[7,.28],[12,.42],[9,.62],[12,.76],[16,.9],[19,1.1]].forEach(([x,t])=>{tone(523*st(x),.5,'triangle',.09,null,t);tone(523*st(x-12),.5,'sine',.05,null,t)})};
  */
@@ -466,7 +494,8 @@ const face=(i,k)=>{const a=tileTop[Math.min(k+1,N-1)],b=tileTop[Math.max(k-1,0)]
 /* [DISABLED] Automatic token progress reset
 const reset=()=>toks.forEach((t,i)=>{t.pos=0;t.home=false;t.g.position.copy(spot(i,0));face(i,0);t.body.scale.set(1,1,1);setProg(i)});
 */
-toks.forEach((t,i)=>{t.g.position.copy(spot(i,0));face(i,0)});
+function resetTokens(){toks.forEach((t,i)=>{t.pos=0;t.home=false;t.jumping=false;t.g.position.copy(spot(i,0));face(i,0);t.body.scale.set(1,1,1)})}
+resetTokens();
 
 /* [DISABLED] Automatic special-tile highlights and movement effects */
 // ---------- tile highlights (path preview) ----------
@@ -518,6 +547,19 @@ async function jump(i,to,dur,h,back=false){const t=toks[i],from=t.g.position.clo
 async function hop(i,dir,slide=false){const t=toks[i];t.pos=Math.max(0,Math.min(N-1,t.pos+dir));if(!slide)SFX.hop(t.pos);const to=spot(i,t.pos);
  await jump(i,to,slide?.3:.26,slide?.15:1,slide);if(dir<0&&!slide)face(i,t.pos);landTile(t.pos);setProg(i)}
 */
+const tw=[];
+const anim=(duration,fn)=>new Promise(resolve=>tw.push({t:0,duration,fn,resolve}));
+async function jumpToken(i,to,duration=.24,height=.8){
+ const t=toks[i],from=t.g.position.clone();
+ t.jumping=true;
+ await anim(duration,k=>{
+  t.g.position.lerpVectors(from,to,k);
+  t.g.position.y=from.y+(to.y-from.y)*k+Math.sin(k*Math.PI)*height;
+  const scale=1+Math.sin(k*Math.PI)*.1;
+  t.body.scale.set(1/scale,scale,1/scale);
+ });
+ t.g.position.copy(to);t.body.scale.set(1,1,1);t.jumping=false;
+}
 
 /* [DISABLED] In-game Dice & Rules: random rolls, automatic penalties, movement, and turn order */
 // ---------- game ----------
@@ -577,18 +619,88 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&$('#setup').hidden&&document
 
 const msgEl=$('#msg');
 const msg=s=>{msgEl.textContent=s;if(!RM)msgEl.animate([{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:180})};
-$('#add-score').addEventListener('click',()=>{
- const input=$('#score-value'),raw=input.value.trim(),points=Number(raw),team=Number($('#score-team').value);
- if(raw===''||!Number.isFinite(points)){msg('Nhập một số điểm hợp lệ trước khi cộng.');input.focus();return}
- if(!Number.isInteger(team)||team<0||team>=scores.length){msg('Vui lòng chọn đội hợp lệ.');return}
- const total=scores[team]+points;
- if(!Number.isFinite(total)){msg('Tổng điểm vượt giới hạn số có thể lưu.');input.focus();return}
- scores[team]=total;
- renderChips();
- msg(`Đã cộng ${points} điểm cho đội ${P[team].n}.`);
- input.value='';
- input.focus();
+function renderOrder(){
+ $('#teams').innerHTML=P.map((p,i)=>{const k=pick.indexOf(i);return `<button class="${k>=0?'on':''}" data-i="${i}" aria-pressed="${k>=0}"><i style="background:${hex(i)}"></i>${p.n}${k>=0?` · ${k+1}`:''}</button>`}).join('');
+ $('#ord').innerHTML=pick.length?pick.map((i,k)=>`<li>${k+1}. ${P[i].n}</li>`).join(''):'<li>Chưa chọn đội</li>';
+ $('#err').textContent='';
+}
+$('#teams').addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ const i=Number(button.dataset.i),index=pick.indexOf(i);
+ if(index>=0)pick.splice(index,1);
+ else if(pick.length<P.length)pick.push(i);
+ renderOrder();
 });
+$('#shuf').addEventListener('click',()=>{
+ pick=P.map((_,i)=>i);
+ for(let i=pick.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pick[i],pick[j]]=[pick[j],pick[i]]}
+ renderOrder();
+});
+$('#clr').addEventListener('click',()=>{pick=[];renderOrder()});
+function openSetup(fresh){
+ pendingNew=fresh;
+ const nextRound=fresh?1:round;
+ $('#sh').textContent=`Vòng ${nextRound}: chọn thứ tự đi`;
+ $('#go').textContent=`Bắt đầu vòng ${nextRound}`;
+ $('#score-value').disabled=true;$('#add-score').disabled=true;
+ clearFocus(fresh?1:null);
+ toks.forEach(t=>{t.ring.visible=false});
+ msg(fresh?'Chọn thứ tự đi để bắt đầu':`Hết vòng! Chọn thứ tự đi cho vòng ${nextRound}`);
+ pick=[];renderOrder();$('#setup').hidden=false;$('#teams button').focus();
+}
+$('#go').addEventListener('click',()=>{
+ if(pick.length!==P.length){$('#err').textContent='Hãy chọn đủ 4 đội.';return}
+ order=pick.slice();ti=0;turn=order[0];started=true;$('#setup').hidden=true;
+ if(pendingNew){round=1;over=false;scores.fill(0);resetTokens()}
+ $('#add-score').textContent='Nhập điểm';$('#score-value').disabled=false;$('#add-score').disabled=false;
+ renderChips();msg(`Lượt của ${P[turn].n}: nhập số điểm đã tính sẵn.`);SFX.turn();
+ $('#score-value').focus();
+});
+async function moveToken(i,steps){
+ const t=toks[i],direction=Math.sign(steps),count=Math.min(Math.abs(steps),N);
+ for(let step=0;step<count;step++){
+  const next=Math.max(0,Math.min(N-1,t.pos+direction));
+  if(next===t.pos)break;
+  t.pos=next;face(i,next);
+  await jumpToken(i,spot(i,next),.22,.72);
+ }
+ if(direction>0&&t.pos===N-1){
+  await jumpToken(i,CAVE_IN[i],1.1,3.8);
+  t.home=true;
+ }
+}
+async function submitScore(){
+ if(over){openSetup(true);return}
+ if(!started||busy)return;
+ const input=$('#score-value'),button=$('#add-score'),raw=input.value.trim(),points=Number(raw),i=turn;
+ if(raw===''||!Number.isSafeInteger(points)){msg('Nhập số điểm nguyên hợp lệ cho lượt này.');input.focus();return}
+ const total=scores[i]+points;
+ if(!Number.isSafeInteger(total)){msg('Tổng điểm vượt giới hạn số có thể lưu.');input.focus();return}
+ scores[i]=total;input.value='';busy=true;input.disabled=true;button.disabled=true;
+ renderChips();msg(`${P[i].n}: ${points >= 0 ? '+' : ''}${points} điểm. Quân cờ đang di chuyển…`);
+ setFocus(toks[i].g.position,.62,toks[i].g);
+ try{
+  if(points!==0)await moveToken(i,points);
+  if(toks[i].home){
+   over=true;starBoost=1;party(new THREE.Vector3(0,.5,-2.6));SFX.win();
+   for(let k=0;k<12;k++)setTimeout(firework,300+k*(RM?700:380));
+   autoSpin=RM?0:.12;renderChips();
+   msg(`${P[i].n} đã tới hang đá đầu tiên! Giáng sinh an lành!`);
+   button.textContent='Chơi lại';
+  }else{
+   ti++;
+   if(ti>=P.length){ti=0;round++;clearFocus();openSetup(false)}
+   else{turn=order[ti];clearFocus();renderChips();msg(`Lượt của ${P[turn].n}: nhập số điểm đã tính sẵn.`);SFX.turn()}
+  }
+ }finally{
+   busy=false;
+   const setupOpen=!$('#setup').hidden;
+   input.disabled=setupOpen||over;button.disabled=setupOpen;
+   if(!over&&!setupOpen)input.focus();
+ }
+}
+$('#add-score').addEventListener('click',submitScore);
 $('#score-value').addEventListener('keydown',e=>{if(e.key==='Enter')$('#add-score').click()});
 let starBoost=0;
 
@@ -616,10 +728,20 @@ function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math
   t.body.rotation.y+=wrap(want-t.body.rotation.y)*(1-Math.exp(-dt*(t.jumping?14:5)));
   t.blink-=dt;t.eyes.scale.y=t.blink<0?.12:1;if(t.blink<-.13)t.blink=1.8+Math.random()*3.5});
  */
+ for(let k=tw.length-1;k>=0;k--){
+  const animation=tw[k];animation.t+=dt;
+  const progress=Math.min(1,animation.t/animation.duration);
+  animation.fn(progress);
+  if(progress>=1){tw.splice(k,1);animation.resolve()}
+ }
  toks.forEach((t,i)=>{
-  const idle=RM?0:Math.sin(time*2.4+i*1.7)*.025;
-  t.body.scale.set(1-idle*.5,1+idle,1-idle*.5);
+  if(!t.jumping){
+   const idle=RM?0:Math.sin(time*2.4+i*1.7)*.025;
+   t.body.position.y=Math.abs(Math.sin(time*4+i))*.05;
+   t.body.scale.set(1-idle*.5,1+idle,1-idle*.5);
+  }
   t.body.rotation.y=Math.sin(time*.35+i)*.04;
+  if(t.ring.visible)t.ring.scale.setScalar(1+Math.sin(time*6)*.08);
   t.blink-=dt;t.eyes.scale.y=t.blink<0?.12:1;if(t.blink<-.13)t.blink=1.8+Math.random()*3.5
  });
  /* [DISABLED] Automatic special-tile highlight animation
@@ -646,10 +768,11 @@ function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math
  skyG.position.copy(cam.position);scene.fog.near=D*.8+10;scene.fog.far=D+75;
  composer.render()}
 /* [DISABLED] Previous game startup: renderChips();setTurn();msg('Chọn thứ tự đi để bắt đầu'); */
-renderChips();msg('Nhập điểm đã tính sẵn cho đội được chọn.');
+renderChips();msg('Chọn thứ tự đi để bắt đầu.');
 frame();
 const ld=$('#load');ld.classList.add('gone');setTimeout(()=>ld.remove(),800);
-/* [DISABLED] Automatic game setup: setTimeout(()=>openSetup(true),RM?0:1600); */
+/* [DISABLED] Previous startup hook retained: setTimeout(()=>openSetup(true),RM?0:1600); */
+setTimeout(()=>openSetup(true),RM?0:1600);
 }
 </script>
 </body>
