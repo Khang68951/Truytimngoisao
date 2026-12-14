@@ -25,12 +25,15 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 .chip{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:99px;background:linear-gradient(#fff,#efebf8);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-weight:700;font-size:15px;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
 .chip i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);box-shadow:inset -3px -3px 0 #0003}
 .chip b{font-weight:500;color:#6b6280;font-size:13px}
+/* [DISABLED] In-game progress and turn indicators
 .chip .bar{width:42px;height:10px;border-radius:9px;background:#e2ddef;border:2px solid var(--ink);overflow:hidden;flex:none}
 .chip .bar span{display:block;height:100%;width:0;transition:width .35s ease;box-shadow:inset 0 2px 0 #fff6}
 .chip.on{transform:translateY(-4px) scale(1.08);box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--gold),0 0 22px #ffc93ccc}
 .chip.rd{background:linear-gradient(#ffe07a,var(--gold));padding:4px 12px}
+*/
 .bot{display:flex;flex-direction:column;align-items:center;gap:8px}
 #msg{background:linear-gradient(#fff,#f1eefa);border:3px solid var(--ink);border-radius:16px;padding:6px 18px;font-weight:700;font-size:17px;text-align:center;max-width:92vw;box-shadow:0 4px 0 var(--ink),0 10px 26px #0005}
+/* [DISABLED] In-game Dice & Rules controls and result animation
 #roll{position:relative;overflow:hidden;pointer-events:auto;font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:0 2px 0 #8f1d2b;background:linear-gradient(#ff6a7a,#e02c41 55%,#b81d32);border:4px solid #fff;border-radius:20px;padding:8px 30px;box-shadow:0 6px 0 #8f1d2b,0 12px 26px #0007;cursor:pointer;min-height:56px}
 #roll::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff70,transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
 #roll:not(:disabled){animation:glow 1.4s ease-in-out infinite alternate}
@@ -41,11 +44,12 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 #big{position:fixed;left:50%;top:38%;z-index:3;white-space:nowrap;transform:translate(-50%,-50%) scale(0);font-size:clamp(80px,18vw,120px);font-weight:800;color:var(--gold);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink),0 0 40px #ffc93c;transition:transform .35s cubic-bezier(.3,1.8,.5,1);pointer-events:none}
 #big::before{content:"";position:absolute;left:50%;top:50%;width:3.4em;height:3.4em;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(#ffe27a 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent);opacity:.7;z-index:-1;animation:spin 8s linear infinite}
 #big.show{transform:translate(-50%,-50%) scale(1);animation:wob .5s .3s}
+*/
 #load{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2c2a63,#0d1530 70%);color:#fff;transition:opacity .7s}
 #load.gone{opacity:0;pointer-events:none}
 #load .ld{display:grid;justify-items:center;gap:8px;font-size:22px;font-weight:700}
 #load .ls{font-size:90px;line-height:1;color:var(--gold);text-shadow:0 0 34px #ffc93c;animation:spin 2.4s linear infinite,tw .9s ease-in-out infinite alternate}
-.hint{font-size:13px;color:#fff;background:#0b122680;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #ffffff26;border-radius:99px;padding:1px 12px}
+/* [DISABLED] Automatic turn-order and rule-selection dialog
 #setup{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#0b122640,#0b1226b0);padding:16px;z-index:5}
 #setup[hidden]{display:none}
 .card{position:relative;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(-45deg,#e6394a 0 14px,#fff 14px 28px) border-box;border:7px solid transparent;border-radius:24px;padding:18px 20px;width:min(390px,100%);box-shadow:0 0 0 3px var(--ink),0 9px 0 3px var(--ink),0 24px 60px #000a}
@@ -71,14 +75,39 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 #teams .n{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
 #err{color:#c8102e;margin:8px 0 0;font-weight:700;font-size:14px;min-height:1em}
 #setup #go{background:linear-gradient(#ff6a7a,#d7263d);color:#fff;flex:1 1 100%;font-size:19px;text-shadow:0 2px 0 #8f1d2b}
+*/
+.score-entry{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:min(680px,96vw);pointer-events:auto}
+.score-entry input,.score-entry button{font:700 17px "Baloo 2",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:48px}
+.score-entry input{flex:1 1 180px;max-width:260px}
+.score-entry button{background:linear-gradient(#ffe07a,var(--gold));cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.score-entry button:active{transform:translateY(3px);box-shadow:none}
+.score-entry :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:560px){.score-entry input,.score-entry button{font-size:15px;min-height:44px;padding:4px 8px}}
+.chip.on{transform:translateY(-3px) scale(1.05);box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--gold),0 0 18px #ffc93c99}
+.setup-overlay{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#0b122640,#0b1226b0);padding:16px;z-index:5}
+.setup-overlay[hidden]{display:none}
+.setup-card{width:min(390px,100%);background:linear-gradient(#fff,#f8f5ff);border:6px solid var(--red);border-radius:22px;padding:18px;box-shadow:0 0 0 3px var(--ink),0 12px 30px #0009;pointer-events:auto}
+.setup-card h2{margin:0;font-size:26px}
+.setup-card p{margin:6px 0 12px;color:#5b5370}
+.setup-teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.setup-teams button,.setup-actions button{font:700 16px "Baloo 2",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:5px 10px;min-height:44px;cursor:pointer}
+.setup-teams button.on{background:#fff3cf;box-shadow:0 0 0 3px var(--gold)}
+.setup-order{margin:0 0 12px;padding-left:28px;display:grid;gap:4px}
+.setup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.setup-actions button{flex:1}
+.setup-actions #go{background:linear-gradient(#ff6a7a,#d7263d);color:#fff;flex-basis:100%}
+.setup-error{min-height:1em;color:#c8102e;font-weight:700}
+.hint{font-size:13px;color:#fff;background:#0b122680;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #ffffff26;border-radius:99px;padding:1px 12px}
 #snd{position:fixed;right:14px;bottom:14px;z-index:4;width:48px;height:48px;border-radius:50%;background:linear-gradient(#fff,#efebf8);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 #snd:active{transform:translateY(3px);box-shadow:none}
 #snd:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes tw{to{scale:1.18}}
 @keyframes spin{to{rotate:360deg}}
 @keyframes wob{0%,100%{rotate:0deg}25%{rotate:-7deg}60%{rotate:5deg}}
+/* [DISABLED] Dice-button effects
 @keyframes glow{from{filter:drop-shadow(0 0 0 #ffc93c00)}to{filter:drop-shadow(0 0 14px #ffc93c)}}
 @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+*/
 @keyframes pop{from{transform:scale(.6) translateY(24px);opacity:0}}
 .hint .t{display:none}
 @media (pointer:coarse){.hint .m{display:none}.hint .t{display:inline}}
@@ -89,15 +118,41 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 <body>
 <div id="load"><div class="ld"><div class="ls" aria-hidden="true">★</div><div>Đang xếp bàn cờ…</div></div></div>
 <div id="ui">
- <div class="top"><h1>Truy tìm ngôi sao<span class="st" aria-hidden="true">★</span><small>Đi hết một vòng rồi nhảy vào hang đá</small></h1><div class="chips" id="chips"></div></div>
- <div class="bot"><div id="msg" aria-live="polite">Đang chuẩn bị…</div><button id="roll">Đổ xí ngầu</button><div class="hint"><span class="m">mỗi vòng chọn lại thứ tự đi · kéo để xoay bàn cờ · lăn chuột để zoom · phím cách để đổ</span><span class="t">kéo để xoay · chụm hai ngón để zoom</span></div></div>
+ <div class="top"><h1>Truy tìm ngôi sao<span class="st" aria-hidden="true">★</span><small>Nhập điểm đã tính sẵn để quân cờ di chuyển</small></h1><div class="chips" id="chips"></div></div>
+ <div class="bot"><div id="msg" aria-live="polite">Đang chuẩn bị…</div>
+  <!-- [DISABLED] In-game Dice & Rules controls
+  <button id="roll">Đổ xí ngầu</button>
+  <div class="hint"><span class="m">mỗi vòng chọn lại thứ tự đi · kéo để xoay bàn cờ · lăn chuột để zoom · phím cách để đổ</span><span class="t">kéo để xoay · chụm hai ngón để zoom</span></div>
+  -->
+  <div class="score-entry" aria-label="Nhập điểm thủ công">
+   <input id="score-value" type="number" step="1" inputmode="numeric" aria-label="Điểm của lượt" placeholder="Nhập số điểm" disabled>
+   <button id="add-score" type="button" disabled>Nhập điểm</button>
+  </div>
+  <div class="hint">Kéo để xoay bàn cờ · lăn chuột hoặc chụm hai ngón để zoom</div>
+ </div>
 </div>
+<!-- [DISABLED] In-game dice result display
 <div id="big" aria-hidden="true"></div>
+-->
 <button id="snd" aria-pressed="true" aria-label="Tắt âm thanh">🔊</button>
+<!-- [DISABLED] Automatic turn-order and Rules UI
 <div id="setup" hidden><div class="card" role="dialog" aria-labelledby="sh"><h2 id="sh">Vòng 1: chọn thứ tự đi</h2><p>Bấm lần lượt vào các đội: đội bấm trước sẽ đi trước. Bấm lại để bỏ chọn.</p><div id="teams"></div><ol id="ord"></ol><div class="row"><button id="shuf">Xáo ngẫu nhiên</button><button id="clr">Chọn lại</button><button id="go">Bắt đầu vòng 1</button></div><p id="err" role="alert"></p></div></div>
+-->
+<div id="setup" class="setup-overlay" hidden>
+ <div class="setup-card" role="dialog" aria-labelledby="sh">
+  <h2 id="sh">Vòng 1: chọn thứ tự đi</h2>
+  <p>Chọn thứ tự lượt đi cho các đội. Hãy nhập số điểm đã tính sẵn ở mỗi lượt.</p>
+  <div id="teams" class="setup-teams"></div>
+  <ol id="ord" class="setup-order"></ol>
+  <div class="setup-actions"><button id="shuf" type="button">Xáo thứ tự</button><button id="clr" type="button">Chọn lại</button><button id="go" type="button">Bắt đầu vòng 1</button></div>
+  <p id="err" class="setup-error" role="alert"></p>
+ </div>
+</div>
 <script type="module">
 import * as THREE from 'three';
+/* [DISABLED] In-game dice physics dependency
 import * as CANNON from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js';
+*/
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -111,12 +166,23 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 const N=24;
 const P=[{n:'Đỏ',c:0xff5d73},{n:'Xanh',c:0x3fa9ff},{n:'Lá',c:0x5fd068},{n:'Vàng',c:0xffcf3f}];
+/* [DISABLED] Previous automatic turn state
 let order=[0,1,2,3],ti=0,round=1,pendingNew=true,toks=null,started=false;
 const RULE=['2 xí ngầu','2 xí ngầu, trừ 1','1 xí ngầu','1 xí ngầu'],SHORT=['⚄⚄','⚄⚄ −1','⚄','⚄'];let pick=[];
+*/
+let toks=null;
+let order=[0,1,2,3],ti=0,round=1,pendingNew=true,started=false,turn=0,busy=false,over=false,pick=[];
+const scores=P.map(()=>0);
 const hex=i=>'#'+P[i].c.toString(16).padStart(6,'0');
+/* [DISABLED] In-game progress and automatic turn/rule display
 const pct=i=>toks?(toks[i].home?100:Math.round(toks[i].pos/(N-1)*100)):0;
 function renderChips(){$('#chips').innerHTML=`<div class="chip rd">Vòng ${round}</div>`+order.map((i,k)=>`<div class="chip" id="c${i}"><i style="background:${hex(i)}"></i>${k+1}. ${P[i].n} <b>${SHORT[k]}</b><span class="bar"><span id="p${i}" style="background:${hex(i)};width:${pct(i)}%"></span></span><b id="s${i}">${toks?toks[i].pos:0}/24</b></div>`).join('')}
 function setProg(i){$('#s'+i).textContent=toks[i].home?'★ về hang':`${toks[i].pos}/24`;$('#p'+i).style.width=pct(i)+'%'}
+*/
+function renderChips(){
+ $('#chips').innerHTML=`<div class="chip rd">Vòng ${round}</div>`+P.map((p,i)=>`<div class="chip${started&&!over&&i===turn?' on':''}" id="c${i}"><i style="background:${hex(i)}"></i>${p.n}<b>${scores[i]} điểm</b></div>`).join('');
+ if(toks)toks.forEach((t,i)=>{t.ring.visible=started&&!over&&i===turn});
+}
 renderChips();
 
 /* ---------- renderer + post-processing ---------- */
@@ -186,15 +252,18 @@ add(RB(19.8,.3,19.8,.1),M(0xf6f9ff,{roughness:.95}),0,.25,0);
 
 /* ---------- perimeter tiles: one texture atlas, merged later ---------- */
 const C=[[8,8],[-8,8],[-8,-8],[8,-8]],ROT=[0,-Math.PI/2,Math.PI,Math.PI/2],BAND=['#d7263d','#1f7a4a','#d7263d','#1f7a4a'];
+/* [DISABLED] Automatic special-tile movement rules
 const special={3:2,6:3,9:-2,12:-3,15:2,18:3,21:-3};
 const subOf=(k,s)=>k===6?'Ngôi sao':k===12?'Trượt tuyết':k===18?'Hộp quà':s>0?'Sao soi đường':'Trượt tuyết';
+*/
 const tileTop=[];
 const [atlas,ag]=cnv(2048,1024);
 const atex=new THREE.CanvasTexture(atlas);atex.colorSpace=THREE.SRGBColorSpace;atex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const tileM=new THREE.MeshStandardMaterial({map:atex,roughness:.8});
 for(let k=0;k<N;k++){
  const sd=Math.floor(k/6),t=k%6,a=C[sd],b=C[(sd+1)%4],x=a[0]+(b[0]-a[0])*t/6,z=a[1]+(b[1]-a[1])*t/6;
- const s=special[k],corner=t===0,start=k===0,end=k===N-1;
+ /* [DISABLED] const s=special[k]; */
+ const s=0,corner=t===0,start=k===0,end=k===N-1;
  add(RB(2.6,.2,2.6,.08),M(0x1d1530),x,.4,z);
  add(RB(2.5,.3,2.5,.1),end?M(0xffffff,{emissive:0x7a5200,emissiveIntensity:.6}):M(0xffffff),x,.55,z);
  tileTop.push(new THREE.Vector3(x,.7,z));
@@ -267,11 +336,12 @@ for(let k=0;k<26;k++){const a=k/26*Math.PI*2+rnd()*.2,r=14+rnd()*12,x=Math.cos(a
  if(z>11&&Math.abs(x)<14)continue;rnd()<.7?tree(x,z,1+rnd()*.9):snowman(x,z,0)}
 CAST=true;
 
-/* ---------- dice tray ---------- */
+/* [DISABLED] In-game Dice & Rules: dice tray visuals
 const TX=0,TZ=3.7,TW=8.2,TD=4.2,FL=.4;
 add(RB(TW,.2,TD,.06),M(0x1f7a4a,{roughness:1}),TX,FL+.1,TZ);
 const walls=[[TX,TZ-TD/2,TW+.5,.5],[TX,TZ+TD/2,TW+.5,.5],[TX-TW/2,TZ,.5,TD],[TX+TW/2,TZ,.5,TD]];
 walls.forEach(([x,z,w,d])=>{add(RB(w,.9,d,.08),M(0x7a4a2a,{roughness:.6}),x,FL+.45,z);add(RB(w+.06,.18,d+.06,.08),snowM,x,FL+.95,z)});
+*/
 
 /* ---------- bake every static mesh into one mesh per material ---------- */
 function bakeIn(root,skip=null){root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert(),rel=new THREE.Matrix4(),G=new Map(),kill=[];
@@ -349,18 +419,27 @@ function noise(d=.08,v=.2,fq=2000,q=1,at=0,type='bandpass'){const c=ac();if(!c)r
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(c.destination);s.start(t,Math.random()*.3);s.stop(t+d+.03)}
 const st=n=>Math.pow(2,n/12);
 const SFX={
+ /* [DISABLED] Dice-only sound effects
  clack:k=>{noise(.05,.3*k,1600+Math.random()*1400,4);tone(1000+Math.random()*500,.035,'square',.025*k)},
  roll:()=>noise(.3,.07,900,.6),
+ */
+ /* [DISABLED] Automatic movement, special-tile, and win effects
  hop:n=>tone(440*st(n%8),.12,'sine',.1,660*st(n%8)),
  land:()=>noise(.08,.07,700,.7,0,'lowpass'),
  ding:()=>{tone(1318,.5,'sine',.08);tone(1976,.6,'sine',.04,null,.04)},
  star:()=>[0,4,7,12,16].forEach((x,i)=>tone(660*st(x),.35,'triangle',.08,null,i*.07)),
  ice:()=>{tone(1100,.55,'triangle',.07,240);noise(.5,.07,3200,.8,0,'highpass')},
+ */
  turn:()=>{tone(988,.45,'sine',.06);tone(1480,.55,'sine',.035,null,.05)},
  pop:()=>{noise(.35,.22,450,.6,0,'lowpass');noise(.7,.05,5200,.6,.06,'highpass')},
+ win:()=>[[0,0],[4,.14],[7,.28],[12,.42],[9,.62],[12,.76],[16,.9],[19,1.1]].forEach(([x,t])=>{tone(523*st(x),.5,'triangle',.09,null,t);tone(523*st(x-12),.5,'sine',.05,null,t)}),
+ /* [DISABLED] Previous duplicate celebration sound code
+ pop:()=>{noise(.35,.22,450,.6,0,'lowpass');noise(.7,.05,5200,.6,.06,'highpass')},
  win:()=>[[0,0],[4,.14],[7,.28],[12,.42],[9,.62],[12,.76],[16,.9],[19,1.1]].forEach(([x,t])=>{tone(523*st(x),.5,'triangle',.09,null,t);tone(523*st(x-12),.5,'sine',.05,null,t)})};
+ */
+};
 
-/* ---------- physics ---------- */
+/* [DISABLED] In-game Dice & Rules: physics and random dice
 const world=new CANNON.World({gravity:new CANNON.Vec3(0,-32,0)});world.allowSleep=true;
 const dm=new CANNON.Material(),gm=new CANNON.Material();
 world.addContactMaterial(new CANNON.ContactMaterial(dm,gm,{friction:.3,restitution:.45}));
@@ -368,8 +447,9 @@ const GY=FL+.2;
 const ground=new CANNON.Body({mass:0,material:gm,shape:new CANNON.Plane()});ground.quaternion.setFromEuler(-Math.PI/2,0,0);ground.position.y=GY;world.addBody(ground);
 walls.forEach(([x,z,w,d])=>{const b=new CANNON.Body({mass:0,material:gm,shape:new CANNON.Box(new CANNON.Vec3(w/2,4,d/2))});b.position.set(x,GY+4,z);world.addBody(b)});
 const lid=new CANNON.Body({mass:0,material:gm,shape:new CANNON.Plane()});lid.quaternion.setFromEuler(Math.PI/2,0,0);lid.position.y=GY+7;world.addBody(lid);
+*/
 
-/* ---------- dice (rounded) ---------- */
+/* [DISABLED] Dice creation and random outcome detection
 const VALS=[1,6,2,5,3,4];
 const pip={1:[[.5,.5]],2:[[.27,.27],[.73,.73]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.27,.27],[.73,.27],[.27,.73],[.73,.73]],5:[[.27,.27],[.73,.27],[.5,.5],[.27,.73],[.73,.73]],6:[[.27,.24],[.73,.24],[.27,.5],[.73,.5],[.27,.76],[.73,.76]]};
 const faceMat=v=>{const [c,g]=cnv(256);const gr=g.createRadialGradient(96,86,10,128,128,210);gr.addColorStop(0,'#f23a4e');gr.addColorStop(1,'#9c1226');g.fillStyle=gr;g.fillRect(0,0,256,256);
@@ -387,6 +467,7 @@ const topFace=b=>{let best=-9,v=1;AX.forEach((a,i)=>{const w=b.quaternion.vmult(
 let active=dice;
 function setDice(n){dice.forEach((d,j)=>{const on=j<n,has=world.bodies.includes(d.b);d.m.visible=on;if(on&&!has)world.addBody(d.b);if(!on&&has)world.removeBody(d.b)});active=dice.slice(0,n)}
 const flat=b=>Math.max(...AX.map(a=>b.quaternion.vmult(a).y))>=.9;
+*/
 
 /* ---------- characters ---------- */
 const ringM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xffc93c).multiplyScalar(2.6)});
@@ -410,9 +491,15 @@ toks=P.map((p,i)=>{
 const OFF=[[-.55,-.55],[.55,-.55],[-.55,.55],[.55,.55]];
 const spot=(i,k)=>{const t=tileTop[k];return new THREE.Vector3(t.x+OFF[i][0],t.y,t.z+OFF[i][1])};
 const face=(i,k)=>{const a=tileTop[Math.min(k+1,N-1)],b=tileTop[Math.max(k-1,0)];toks[i].g.rotation.y=Math.atan2(a.x-b.x,a.z-b.z)};
+/* [DISABLED] Automatic token progress reset
 const reset=()=>toks.forEach((t,i)=>{t.pos=0;t.home=false;t.g.position.copy(spot(i,0));face(i,0);t.body.scale.set(1,1,1);setProg(i)});
+*/
+function resetTokens(){toks.forEach((t,i)=>{t.pos=0;t.home=false;t.jumping=false;t.g.position.copy(spot(i,0));face(i,0);t.body.scale.set(1,1,1)})}
+resetTokens();
 
-/* ---------- tile highlights (path preview) ---------- */
+/* [DISABLED] Automatic special-tile highlights and movement effects */
+// ---------- tile highlights (path preview) ----------
+/*
 const hlTex=(()=>{const [c,g]=cnv(128);g.shadowColor='#fff';g.shadowBlur=14;g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.roundRect(14,14,100,100,14);g.stroke();g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.3)';g.fillRect(18,18,92,92);return new THREE.CanvasTexture(c)})();
 const hlGeo=new THREE.PlaneGeometry(2.9,2.9);hlGeo.rotateX(-Math.PI/2);
 const GOLD=new THREE.Color(0xffd34d),ICE=new THREE.Color(0x7fd0ff);
@@ -422,10 +509,12 @@ const lightTile=(k,c)=>{const h=hl[k];h.m.material.color.copy(c);h.hold=true;h.v
 const landTile=k=>{const h=hl[k];h.hold=false;h.v=1.5};
 function tileFx(k,s){const p=tileTop[k];s>0?SFX.star():SFX.ice();if(s>0)burst(p,GOLD3,RM?15:45,6);else{burst(p,ICE3,RM?10:30,3);puff(p,RM?6:18,1.6)}hl[k].m.material.color.copy(s>0?GOLD:ICE);landTile(k)}
 reset();
+*/
 
 /* ---------- camera director ---------- */
 let yaw=0,pitch=1.0,zoom=1,yawV=0,pitchV=0,baseDist=30,camD=30,intro=RM?0:1,autoSpin=0;
-const HOME=new THREE.Vector3(0,0,.6),camT=HOME.clone(),focusT=HOME.clone(),TRAY=new THREE.Vector3(TX,.6,TZ),CAVE_T=new THREE.Vector3(0,3.6,-3.6);
+const HOME=new THREE.Vector3(0,0,.6),camT=HOME.clone(),focusT=HOME.clone();
+/* [DISABLED] const HOME=new THREE.Vector3(0,0,.6),camT=HOME.clone(),focusT=HOME.clone(),TRAY=new THREE.Vector3(TX,.6,TZ),CAVE_T=new THREE.Vector3(0,3.6,-3.6); */
 let focusObj=null,focusMul=1,focusPitch=null;
 const clampP=p=>Math.min(1.4,Math.max(.2,p));
 const setFocus=(v,mul,obj=null,p=null)=>{if(RM)return;focusT.copy(v);focusObj=obj;focusMul=mul;focusPitch=p};
@@ -445,7 +534,9 @@ const up=e=>{ptrs.delete(e.pointerId);pd=0;if(performance.now()-lastT>80||RM)yaw
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.6,Math.max(.35,zoom*(1+e.deltaY*.001)))},{passive:false});
 
-/* ---------- tweens ---------- */
+/* [DISABLED] Automatic token movement animation */
+// ---------- tweens ----------
+/*
 const tw=[];const anim=(dur,fn)=>new Promise(r=>tw.push({t:0,dur,fn,r}));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function jump(i,to,dur,h,back=false){const t=toks[i],from=t.g.position.clone();t.jumping=true;t.body.position.y=0;
@@ -455,8 +546,24 @@ async function jump(i,to,dur,h,back=false){const t=toks[i],from=t.g.position.clo
  await anim(.12,k=>{const s=Math.sin(k*Math.PI)*.18;t.body.scale.set(1+s,1-s,1+s)});t.jumping=false}
 async function hop(i,dir,slide=false){const t=toks[i];t.pos=Math.max(0,Math.min(N-1,t.pos+dir));if(!slide)SFX.hop(t.pos);const to=spot(i,t.pos);
  await jump(i,to,slide?.3:.26,slide?.15:1,slide);if(dir<0&&!slide)face(i,t.pos);landTile(t.pos);setProg(i)}
+*/
+const tw=[];
+const anim=(duration,fn)=>new Promise(resolve=>tw.push({t:0,duration,fn,resolve}));
+async function jumpToken(i,to,duration=.24,height=.8){
+ const t=toks[i],from=t.g.position.clone();
+ t.jumping=true;
+ await anim(duration,k=>{
+  t.g.position.lerpVectors(from,to,k);
+  t.g.position.y=from.y+(to.y-from.y)*k+Math.sin(k*Math.PI)*height;
+  const scale=1+Math.sin(k*Math.PI)*.1;
+  t.body.scale.set(1/scale,scale,1/scale);
+ });
+ t.g.position.copy(to);t.body.scale.set(1,1,1);t.jumping=false;
+}
 
-/* ---------- game ---------- */
+/* [DISABLED] In-game Dice & Rules: random rolls, automatic penalties, movement, and turn order */
+// ---------- game ----------
+/*
 let turn=0,busy=false,rolling=false,still=0,over=false,starBoost=0;
 const msgEl=$('#msg');
 const msg=s=>{msgEl.textContent=s;if(!RM)msgEl.animate([{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:280,easing:'cubic-bezier(.3,1.6,.5,1)'})};
@@ -508,6 +615,94 @@ $('#go').onclick=()=>{if(pick.length<4){$('#err').textContent='Bấm chọn đ�
  renderChips();setTurn()};
 $('#roll').onclick=roll;
 addEventListener('keydown',e=>{if(e.code==='Space'&&$('#setup').hidden&&document.activeElement!==$('#roll')){e.preventDefault();roll()}});
+*/
+
+const msgEl=$('#msg');
+const msg=s=>{msgEl.textContent=s;if(!RM)msgEl.animate([{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:180})};
+function renderOrder(){
+ $('#teams').innerHTML=P.map((p,i)=>{const k=pick.indexOf(i);return `<button class="${k>=0?'on':''}" data-i="${i}" aria-pressed="${k>=0}"><i style="background:${hex(i)}"></i>${p.n}${k>=0?` · ${k+1}`:''}</button>`}).join('');
+ $('#ord').innerHTML=pick.length?pick.map((i,k)=>`<li>${k+1}. ${P[i].n}</li>`).join(''):'<li>Chưa chọn đội</li>';
+ $('#err').textContent='';
+}
+$('#teams').addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ const i=Number(button.dataset.i),index=pick.indexOf(i);
+ if(index>=0)pick.splice(index,1);
+ else if(pick.length<P.length)pick.push(i);
+ renderOrder();
+});
+$('#shuf').addEventListener('click',()=>{
+ pick=P.map((_,i)=>i);
+ for(let i=pick.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pick[i],pick[j]]=[pick[j],pick[i]]}
+ renderOrder();
+});
+$('#clr').addEventListener('click',()=>{pick=[];renderOrder()});
+function openSetup(fresh){
+ pendingNew=fresh;
+ const nextRound=fresh?1:round;
+ $('#sh').textContent=`Vòng ${nextRound}: chọn thứ tự đi`;
+ $('#go').textContent=`Bắt đầu vòng ${nextRound}`;
+ $('#score-value').disabled=true;$('#add-score').disabled=true;
+ clearFocus(fresh?1:null);
+ toks.forEach(t=>{t.ring.visible=false});
+ msg(fresh?'Chọn thứ tự đi để bắt đầu':`Hết vòng! Chọn thứ tự đi cho vòng ${nextRound}`);
+ pick=[];renderOrder();$('#setup').hidden=false;$('#teams button').focus();
+}
+$('#go').addEventListener('click',()=>{
+ if(pick.length!==P.length){$('#err').textContent='Hãy chọn đủ 4 đội.';return}
+ order=pick.slice();ti=0;turn=order[0];started=true;$('#setup').hidden=true;
+ if(pendingNew){round=1;over=false;scores.fill(0);resetTokens()}
+ $('#add-score').textContent='Nhập điểm';$('#score-value').disabled=false;$('#add-score').disabled=false;
+ renderChips();msg(`Lượt của ${P[turn].n}: nhập số điểm đã tính sẵn.`);SFX.turn();
+ $('#score-value').focus();
+});
+async function moveToken(i,steps){
+ const t=toks[i],direction=Math.sign(steps),count=Math.min(Math.abs(steps),N);
+ for(let step=0;step<count;step++){
+  const next=Math.max(0,Math.min(N-1,t.pos+direction));
+  if(next===t.pos)break;
+  t.pos=next;face(i,next);
+  await jumpToken(i,spot(i,next),.22,.72);
+ }
+ if(direction>0&&t.pos===N-1){
+  await jumpToken(i,CAVE_IN[i],1.1,3.8);
+  t.home=true;
+ }
+}
+async function submitScore(){
+ if(over){openSetup(true);return}
+ if(!started||busy)return;
+ const input=$('#score-value'),button=$('#add-score'),raw=input.value.trim(),points=Number(raw),i=turn;
+ if(raw===''||!Number.isSafeInteger(points)){msg('Nhập số điểm nguyên hợp lệ cho lượt này.');input.focus();return}
+ const total=scores[i]+points;
+ if(!Number.isSafeInteger(total)){msg('Tổng điểm vượt giới hạn số có thể lưu.');input.focus();return}
+ scores[i]=total;input.value='';busy=true;input.disabled=true;button.disabled=true;
+ renderChips();msg(`${P[i].n}: ${points >= 0 ? '+' : ''}${points} điểm. Quân cờ đang di chuyển…`);
+ setFocus(toks[i].g.position,.62,toks[i].g);
+ try{
+  if(points!==0)await moveToken(i,points);
+  if(toks[i].home){
+   over=true;starBoost=1;party(new THREE.Vector3(0,.5,-2.6));SFX.win();
+   for(let k=0;k<12;k++)setTimeout(firework,300+k*(RM?700:380));
+   autoSpin=RM?0:.12;renderChips();
+   msg(`${P[i].n} đã tới hang đá đầu tiên! Giáng sinh an lành!`);
+   button.textContent='Chơi lại';
+  }else{
+   ti++;
+   if(ti>=P.length){ti=0;round++;clearFocus();openSetup(false)}
+   else{turn=order[ti];clearFocus();renderChips();msg(`Lượt của ${P[turn].n}: nhập số điểm đã tính sẵn.`);SFX.turn()}
+  }
+ }finally{
+   busy=false;
+   const setupOpen=!$('#setup').hidden;
+   input.disabled=setupOpen||over;button.disabled=setupOpen;
+   if(!over&&!setupOpen)input.focus();
+ }
+}
+$('#add-score').addEventListener('click',submitScore);
+$('#score-value').addEventListener('keydown',e=>{if(e.key==='Enter')$('#add-score').click()});
+let starBoost=0;
 
 /* ---------- adaptive quality: step down if the device can't hold ~45 fps ---------- */
 let fAcc=0,fN=0,tier=0,warmup=4;
@@ -519,9 +714,12 @@ const clock=new THREE.Clock();let time=0;
 const wrap=a=>a-Math.PI*2*Math.round(a/(Math.PI*2));
 function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math.min(raw,.05);time+=dt;TIME.value=time;
  if(warmup>0)warmup-=raw;else if(tier<3&&raw<.25){fAcc+=raw;fN++;if(fAcc>2){if(fAcc/fN>1/45)lowerQuality();fAcc=fN=0}}
+ /* [DISABLED] In-game dice physics and automatic result detection
  if(rolling||active.some(d=>d.b.sleepState!==CANNON.Body.SLEEPING)){world.step(1/60,dt,4);dice.forEach(d=>{d.m.position.copy(d.b.position);d.m.quaternion.copy(d.b.quaternion)})}
  if(rolling){const v=active.reduce((q,d)=>q+d.b.velocity.length()+d.b.angularVelocity.length(),0);still=v<.4?still+dt:0;if(still>.4){
    const bad=active.filter(d=>!flat(d.b));if(bad.length){bad.forEach(d=>{d.b.wakeUp();d.b.velocity.y=4;d.b.angularVelocity.set(5,0,5)});still=0}else settled()}}
+ */
+ /* [DISABLED] Automatic token movement animation
  for(let k=tw.length-1;k>=0;k--){const a=tw[k];a.t+=dt;const p=Math.min(1,a.t/a.dur);a.fn(p);if(p>=1){tw.splice(k,1);a.r()}}
  toks.forEach((t,i)=>{const my=i===turn&&started&&!busy&&!over;
   if(!t.jumping){if(my){t.body.position.y=Math.abs(Math.sin(time*5))*.15;t.ring.scale.setScalar(1+Math.sin(time*6)*.08)}else t.body.position.y*=.8;
@@ -529,7 +727,26 @@ function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math
   const want=my&&!RM&&!t.home?wrap(Math.atan2(cam.position.x-t.g.position.x,cam.position.z-t.g.position.z)-t.g.rotation.y):0;
   t.body.rotation.y+=wrap(want-t.body.rotation.y)*(1-Math.exp(-dt*(t.jumping?14:5)));
   t.blink-=dt;t.eyes.scale.y=t.blink<0?.12:1;if(t.blink<-.13)t.blink=1.8+Math.random()*3.5});
+ */
+ for(let k=tw.length-1;k>=0;k--){
+  const animation=tw[k];animation.t+=dt;
+  const progress=Math.min(1,animation.t/animation.duration);
+  animation.fn(progress);
+  if(progress>=1){tw.splice(k,1);animation.resolve()}
+ }
+ toks.forEach((t,i)=>{
+  if(!t.jumping){
+   const idle=RM?0:Math.sin(time*2.4+i*1.7)*.025;
+   t.body.position.y=Math.abs(Math.sin(time*4+i))*.05;
+   t.body.scale.set(1-idle*.5,1+idle,1-idle*.5);
+  }
+  t.body.rotation.y=Math.sin(time*.35+i)*.04;
+  if(t.ring.visible)t.ring.scale.setScalar(1+Math.sin(time*6)*.08);
+  t.blink-=dt;t.eyes.scale.y=t.blink<0?.12:1;if(t.blink<-.13)t.blink=1.8+Math.random()*3.5
+ });
+ /* [DISABLED] Automatic special-tile highlight animation
  hl.forEach(h=>{if(h.hold)h.v=Math.min(1,h.v+dt*6);else if(h.v>0)h.v=Math.max(0,h.v-dt*1.8);h.m.visible=h.v>0;if(h.v>0)h.m.material.opacity=Math.min(1,h.v)*(h.hold?.45+.2*Math.sin(time*8):.75)});
+ */
  puffs.update(dt);sparks.update(dt);
  if(confOn){let any=false;for(let k=0;k<CF;k++){if(!cA[k])continue;any=true;const v=cV[k];v.y-=14*dt;v.multiplyScalar(.985);cP[k].addScaledVector(v,dt);
    dmy.position.copy(cP[k]);dmy.rotation.set(cR[k].x*time,cR[k].y*time,cR[k].z*time);dmy.scale.setScalar(cP[k].y<-1?0:1);if(cP[k].y<-1)cA[k]=false;dmy.updateMatrix();conf.setMatrixAt(k,dmy.matrix)}
@@ -550,9 +767,11 @@ function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math
  cam.position.set(camT.x+Math.sin(Y)*Math.cos(Pt)*D,camT.y+Math.sin(Pt)*D,camT.z+Math.cos(Y)*Math.cos(Pt)*D);cam.lookAt(camT);
  skyG.position.copy(cam.position);scene.fog.near=D*.8+10;scene.fog.far=D+75;
  composer.render()}
-renderChips();setTurn();msg('Chọn thứ tự đi để bắt đầu');
+/* [DISABLED] Previous game startup: renderChips();setTurn();msg('Chọn thứ tự đi để bắt đầu'); */
+renderChips();msg('Chọn thứ tự đi để bắt đầu.');
 frame();
 const ld=$('#load');ld.classList.add('gone');setTimeout(()=>ld.remove(),800);
+/* [DISABLED] Previous startup hook retained: setTimeout(()=>openSetup(true),RM?0:1600); */
 setTimeout(()=>openSetup(true),RM?0:1600);
 }
 </script>
