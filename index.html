@@ -83,7 +83,7 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 .score-entry button:active{transform:translateY(3px);box-shadow:none}
 .score-entry :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:560px){.score-entry input,.score-entry button{font-size:15px;min-height:44px;padding:4px 8px}}
-.chip.on{transform:translateY(-3px) scale(1.05);box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--gold),0 0 18px #ffc93c99}
+/* [DISABLED] Temporary custom setup restyle
 .setup-overlay{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#0b122640,#0b1226b0);padding:16px;z-index:5}
 .setup-overlay[hidden]{display:none}
 .setup-card{width:min(390px,100%);background:linear-gradient(#fff,#f8f5ff);border:6px solid var(--red);border-radius:22px;padding:18px;box-shadow:0 0 0 3px var(--ink),0 12px 30px #0009;pointer-events:auto}
@@ -97,6 +97,33 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 .setup-actions button{flex:1}
 .setup-actions #go{background:linear-gradient(#ff6a7a,#d7263d);color:#fff;flex-basis:100%}
 .setup-error{min-height:1em;color:#c8102e;font-weight:700}
+*/
+.chip.on{transform:translateY(-4px) scale(1.08);box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--gold),0 0 22px #ffc93ccc}
+.chip.rd{background:linear-gradient(#ffe07a,var(--gold));padding:4px 12px}
+#setup{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#0b122640,#0b1226b0);padding:16px;z-index:5}
+#setup[hidden]{display:none}
+.card{position:relative;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(-45deg,#e6394a 0 14px,#fff 14px 28px) border-box;border:7px solid transparent;border-radius:24px;padding:18px 20px;width:min(390px,100%);box-shadow:0 0 0 3px var(--ink),0 9px 0 3px var(--ink),0 24px 60px #000a}
+#setup:not([hidden]) .card{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.card::before{content:"❄";position:absolute;right:14px;top:6px;font-size:28px;color:#8fc8ff;animation:spin 9s linear infinite}
+.card h2{margin:0;font-size:28px;line-height:1.1;padding-right:34px}
+.card p{margin:4px 0 12px;color:#5b5370;font-size:15px}
+#ord{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+#ord li{display:flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:14px;padding:4px 6px 4px 10px;font-weight:700;font-size:18px;min-height:44px;background:#faf8ff}
+#ord .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
+#ord i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+#ord .nm{flex:1}
+#setup button{font:700 16px "Baloo 2",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:4px 14px;cursor:pointer;min-height:44px;box-shadow:0 3px 0 var(--ink);transition:transform .15s}
+#setup button:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+#setup button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.row button{flex:1}
+#teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#setup #teams .tm{display:flex;align-items:center;gap:8px;font-size:18px;min-height:52px;padding:4px 10px}
+#setup #teams .tm.on{background:#fff3cf;transform:translateY(2px);box-shadow:0 1px 0 var(--ink),0 0 0 3px var(--gold)}
+#teams i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);box-shadow:inset -3px -3px 0 #0003}
+#teams .n{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
+#err{color:#c8102e;margin:8px 0 0;font-weight:700;font-size:14px;min-height:1em}
+#setup #go{background:linear-gradient(#ff6a7a,#d7263d);color:#fff;flex:1 1 100%;font-size:19px;text-shadow:0 2px 0 #8f1d2b}
 .hint{font-size:13px;color:#fff;background:#0b122680;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #ffffff26;border-radius:99px;padding:1px 12px}
 #snd{position:fixed;right:14px;bottom:14px;z-index:4;width:48px;height:48px;border-radius:50%;background:linear-gradient(#fff,#efebf8);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 #snd:active{transform:translateY(3px);box-shadow:none}
@@ -138,14 +165,14 @@ h1 small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:0;t
 <!-- [DISABLED] Automatic turn-order and Rules UI
 <div id="setup" hidden><div class="card" role="dialog" aria-labelledby="sh"><h2 id="sh">Vòng 1: chọn thứ tự đi</h2><p>Bấm lần lượt vào các đội: đội bấm trước sẽ đi trước. Bấm lại để bỏ chọn.</p><div id="teams"></div><ol id="ord"></ol><div class="row"><button id="shuf">Xáo ngẫu nhiên</button><button id="clr">Chọn lại</button><button id="go">Bắt đầu vòng 1</button></div><p id="err" role="alert"></p></div></div>
 -->
-<div id="setup" class="setup-overlay" hidden>
- <div class="setup-card" role="dialog" aria-labelledby="sh">
+<div id="setup" hidden>
+ <div class="card" role="dialog" aria-labelledby="sh">
   <h2 id="sh">Vòng 1: chọn thứ tự đi</h2>
-  <p>Chọn thứ tự lượt đi cho các đội. Hãy nhập số điểm đã tính sẵn ở mỗi lượt.</p>
-  <div id="teams" class="setup-teams"></div>
-  <ol id="ord" class="setup-order"></ol>
-  <div class="setup-actions"><button id="shuf" type="button">Xáo thứ tự</button><button id="clr" type="button">Chọn lại</button><button id="go" type="button">Bắt đầu vòng 1</button></div>
-  <p id="err" class="setup-error" role="alert"></p>
+  <p>Bấm lần lượt vào các đội để chọn thứ tự đi. Bấm lại để bỏ chọn.</p>
+  <div id="teams"></div>
+  <ol id="ord"></ol>
+  <div class="row"><button id="shuf" type="button">Xáo ngẫu nhiên</button><button id="clr" type="button">Chọn lại</button><button id="go" type="button">Bắt đầu vòng 1</button></div>
+  <p id="err" role="alert"></p>
  </div>
 </div>
 <script type="module">
@@ -620,8 +647,11 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&$('#setup').hidden&&document
 const msgEl=$('#msg');
 const msg=s=>{msgEl.textContent=s;if(!RM)msgEl.animate([{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:180})};
 function renderOrder(){
- $('#teams').innerHTML=P.map((p,i)=>{const k=pick.indexOf(i);return `<button class="${k>=0?'on':''}" data-i="${i}" aria-pressed="${k>=0}"><i style="background:${hex(i)}"></i>${p.n}${k>=0?` · ${k+1}`:''}</button>`}).join('');
- $('#ord').innerHTML=pick.length?pick.map((i,k)=>`<li>${k+1}. ${P[i].n}</li>`).join(''):'<li>Chưa chọn đội</li>';
+ $('#teams').innerHTML=P.map((p,i)=>{const k=pick.indexOf(i);return `<button class="tm${k>=0?' on':''}" data-i="${i}" aria-pressed="${k>=0}"><i style="background:${hex(i)}"></i>${p.n}${k>=0?`<span class="n">${k+1}</span>`:''}</button>`}).join('');
+ $('#ord').innerHTML=Array.from({length:P.length},(_,k)=>{
+  const i=pick[k];
+  return `<li><span class="n">${k+1}</span>${i!==undefined?`<i style="background:${hex(i)}"></i><span class="nm">${P[i].n}</span>`:'<span class="nm" style="color:#9a93ad">chưa chọn</span>'}</li>`;
+ }).join('');
  $('#err').textContent='';
 }
 $('#teams').addEventListener('click',e=>{
