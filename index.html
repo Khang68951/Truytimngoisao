@@ -1142,11 +1142,12 @@
       }
       $('#go').onclick = () => {
         if (pick.length < 4) { $('#err').textContent = 'Bấm chọn đủ 4 đội nhé'; return } order = pick.slice(); $('#setup').hidden = true; ti = 0; turn = order[0]; started = true;
-        if (pendingNew) { round = 1; over = false; reset(); #roll.value = '1' }
+        if (pendingNew) { round = 1; over = false; reset(); $('#roll').value = '1' }
         renderChips(); setTurn()
       };
-      $('#roll').onclick = roll;
-      addEventListener('keydown', e => { if (e.code === 'Space' && $('#setup').hidden && document.activeElement !== $('#roll')) { e.preventDefault(); roll() } });
+      $('#goMove').onclick = roll;
+      $('#roll').addEventListener('keydown', e => { if (e.key === 'Enter') roll() });
+      addEventListener('keydown', e => { if (e.code === 'Space' && $('#setup').hidden && document.activeElement !== $('#roll') && document.activeElement !== $('#goMove')) { e.preventDefault(); roll() } });
 
       /* ---------- adaptive quality: step down if the device can't hold ~45 fps ---------- */
       let fAcc = 0, fN = 0, tier = 0, warmup = 4;
