@@ -495,6 +495,7 @@
       min-height: 1em
     }
 
+    #setup #continueTeams,
     #setup #go {
       background: linear-gradient(#ff6a7a, #d7263d);
       color: #fff;
@@ -977,6 +978,48 @@
         transform: translate(4vw, 115vh) rotate(540deg)
       }
     }
+    #setup { overflow-y: auto; align-items: safe center; padding-bottom: 26px }
+    #setup .card { width: min(480px, 100%); min-width: 0 }
+    #setup .card[hidden] { display: none }
+    #setup #continueTeams { width: 100%; margin-top: 14px }
+    #setup #editTeams { width: 100%; margin-bottom: 12px; background: #f3efff }
+    #lineup { display: grid; gap: 10px }
+    .team-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center; gap: 4px 12px;
+      border-left: 5px solid var(--team); border-radius: 12px;
+      padding: 8px 10px; background: #f5f3fb
+    }
+    .team-row label { font-size: 14px; font-weight: 700; line-height: 1.2 }
+    .team-row input {
+      width: 100%; color-scheme: light; font: 700 16px "Baloo 2", sans-serif;
+      color: var(--ink); background: white; border: 2px solid #d9d3e8;
+      padding: 4px 9px; border-radius: 9px
+    }
+    .team-row input:focus { outline: 2px solid var(--ink); border-color: var(--team) }
+    .palette { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 6px }
+    #setup .palette button {
+      width: 34px; min-height: 34px; padding: 0; border-radius: 50%;
+      border: 2px solid var(--ink); background: var(--swatch);
+      box-shadow: inset 0 -4px #0002; font: bold 21px system-ui
+    }
+    #setup .palette [aria-pressed="true"] { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--ink) }
+    .palette [aria-pressed="true"]::after { content: "✓" }
+    #teams i, #teams .n, #ord i, #ranks i, .chip i { flex-shrink: 0 }
+    #teams .tm, #ord .nm, #ranks strong, #msg, #prompt { overflow-wrap: anywhere }
+    .chip .team-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(17vw, 140px) }
+    @media (max-width: 450px) {
+      #setup { padding: 10px 10px 22px }
+      #setup .card { padding: 14px 10px }
+      .team-row { padding: 8px; gap: 5px 9px }
+      .palette { gap: 5px }
+      #setup .palette button { width: 28px; min-height: 28px; font-size: 16px }
+      #setup #teams .tm { padding: 4px; gap: 4px; font-size: 16px }
+      #ord .rl { display: none }
+    }
+    @media (max-width: 355px) {
+      .palette { grid-column: 1; grid-row: 3; justify-content: space-around; padding: 5px }
+    }
   </style>
 </head>
 
@@ -1016,9 +1059,16 @@
     </section>
   </dialog>
   <div id="setup" hidden>
-    <div class="card" role="dialog" aria-labelledby="sh">
+    <form class="card" id="teamSetup" aria-labelledby="teamTitle" hidden>
+      <h2 id="teamTitle" tabindex="-1">Tên và màu nhóm</h2>
+      <p>Nhập tên hoặc để trống để dùng tên màu. Chọn màu của nhóm khác để đổi màu cho nhau.</p>
+      <div id="lineup"></div>
+      <button type="submit" id="continueTeams">Chọn thứ tự đi →</button>
+    </form>
+    <div class="card" id="orderPanel" role="dialog" aria-labelledby="sh" hidden>
       <h2 id="sh">Vòng 1: chọn thứ tự đi</h2>
       <p>Bấm lần lượt vào các đội: đội bấm trước sẽ đi trước. Bấm lại để bỏ chọn.</p>
+      <button type="button" id="editTeams">Sửa tên và màu nhóm</button>
       <div id="teams"></div>
       <ol id="ord"></ol>
       <div class="row"><button id="shuf">Xáo ngẫu nhiên</button><button id="clr">Chọn lại</button><button id="go">Bắt
@@ -1057,7 +1107,12 @@
       const RULE = ['Nhập số ô muốn đi', 'Nhập số ô muốn đi', 'Nhập số ô muốn đi', 'Nhập số ô muốn đi'], SHORT = ['', '', '', '']; let pick = [];
       const hex = i => '#' + P[i].c.toString(16).padStart(6, '0');
       const pct = i => toks ? Math.round(toks[i].pos / N * 100) : 0;
-      function renderChips() { $('#chips').innerHTML = `<div class="chip rd">Vòng ${round}</div>` + [...order, ...P.map((_, i) => i).filter(i => !order.includes(i))].map((i, k) => `<div class="chip" id="c${i}"><i style="background:${hex(i)}"></i>${k + 1}. ${P[i].n} <b>${SHORT[k]}</b><span class="bar"><span id="p${i}" style="background:${hex(i)};width:${pct(i)}%"></span></span><b id="s${i}">${toks ? toks[i].pos : 0}/${N}</b></div>`).join('') }
+      function teamHTML(i) {
+        const label = document.createElement('span');
+        label.textContent = P[i].n;
+        return label.innerHTML;
+      }
+      function renderChips() { $('#chips').innerHTML = `<div class="chip rd">Vòng ${round}</div>` + [...order, ...P.map((_, i) => i).filter(i => !order.includes(i))].map((i, k) => `<div class="chip" id="c${i}"><i style="background:${hex(i)}"></i><span class="team-name">${k + 1}. ${teamHTML(i)}</span> <b>${SHORT[k]}</b><span class="bar"><span id="p${i}" style="background:${hex(i)};width:${pct(i)}%"></span></span><b id="s${i}">${toks ? toks[i].pos : 0}/${N}</b></div>`).join('') }
       function setProg(i) { $('#s' + i).textContent = toks[i].home ? '★ về hang' : `${toks[i].pos}/${N}`; $('#p' + i).style.width = pct(i) + '%' }
       renderChips();
 
@@ -1692,7 +1747,7 @@
       }
 
       let arrivals = [];
-      const activeTeams = () => P.map((_, i) => i).filter(i => !toks[i].home);
+      const activeTeams = () => teamColors.filter(i => !toks[i].home);
       const results = $('#results');
       results.oncancel = e => e.preventDefault();
       function finishGame() {
@@ -1705,7 +1760,7 @@
           toks[b].pos - toks[a].pos || toks[a].reached - toks[b].reached || order.indexOf(a) - order.indexOf(b))];
         $('#ranks').innerHTML = ranking.map((i, k) => `
           <li style="animation-delay:${(3 - k) * .35}s"><b>${['🥇 Nhất', '🥈 Nhì', '🥉 Ba', '④ Tư'][k]}</b>
-          <i style="background:${hex(i)}"></i><strong>${P[i].n}</strong>
+          <i style="background:${hex(i)}"></i><strong>${teamHTML(i)}</strong>
           <small>${toks[i].home ? '★ Về đích' : 'Ô ' + toks[i].pos}</small></li>`).join('');
         results.showModal(); SFX.win(); party(CAVE_IN[1]);
         if (!RM) for (let k = 0; k < 52; k++) {
@@ -1780,9 +1835,62 @@
         }
         turn = order[ti]; setTurn();
       }
+      // Each token keeps its original color. Only the group assigned to it changes.
+      const colorNames = P.map(p => p.n);
+      const teamColors = P.map((_, i) => i);
+      const teamForm = $('#teamSetup');
+      const orderPanel = $('#orderPanel');
+      $('#lineup').innerHTML = teamColors.map((_, row) => `
+        <div class="team-row">
+          <label for="name${row}">Nhóm ${row + 1} · <span></span></label>
+          <input id="name${row}" maxlength="20" autocomplete="off">
+          <div class="palette" role="group" aria-label="Màu nhóm ${row + 1}">
+            ${colorNames.map((name, i) => `<button type="button" data-color="${i}"
+              aria-label="${name}" title="${name}" style="--swatch:${hex(i)}"></button>`).join('')}
+          </div>
+        </div>`).join('');
+      const rows = [...teamForm.querySelectorAll('.team-row')];
+      function paintTeams() {
+        rows.forEach((row, r) => {
+          const color = teamColors[r];
+          row.style.setProperty('--team', hex(color));
+          row.querySelector('label span').textContent = colorNames[color];
+          row.querySelector('input').placeholder = colorNames[color];
+          row.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === color));
+        });
+      }
+      rows.forEach((row, r) => {
+        row.querySelector('.palette').onclick = e => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          const other = teamColors.indexOf(Number(b.dataset.color));
+          [teamColors[r], teamColors[other]] = [teamColors[other], teamColors[r]];
+          paintTeams();
+        };
+      });
+      function showTeams() {
+        orderPanel.hidden = true;
+        teamForm.hidden = false;
+        paintTeams();
+        msg('Chọn tên và màu cho bốn nhóm');
+        $('#teamTitle').focus({ preventScroll: true });
+      }
+      $('#editTeams').onclick = showTeams;
+      teamForm.onsubmit = e => {
+        e.preventDefault();
+        teamColors.forEach((color, r) => {
+          P[color].n = rows[r].querySelector('input').value.trim() || colorNames[color];
+        });
+        teamForm.hidden = true;
+        orderPanel.hidden = false;
+        renderChips();
+        renderOrd();
+        msg('Chọn thứ tự đi để bắt đầu');
+        $('#teams button').focus();
+      };
       function renderOrd() {
-        $('#teams').innerHTML = activeTeams().map(i => { const p = P[i]; const k = pick.indexOf(i); return `<button class="tm${k >= 0 ? ' on' : ''}" data-i="${i}" aria-pressed="${k >= 0}"><i style="background:${hex(i)}"></i>${p.n}${k >= 0 ? `<span class="n">${k + 1}</span>` : ''}</button>` }).join('');
-        $('#ord').innerHTML = RULE.slice(0, activeTeams().length).map((r, k) => { const i = pick[k]; return `<li><span class="n">${k + 1}</span>${i !== undefined ? `<i style="background:${hex(i)}"></i><span class="nm">${P[i].n}</span>` : '<span class="nm" style="color:#9a93ad">chưa chọn</span>'}<span class="rl">${r}</span></li>` }).join('');
+        $('#teams').innerHTML = activeTeams().map(i => { const k = pick.indexOf(i); return `<button class="tm${k >= 0 ? ' on' : ''}" data-i="${i}" aria-pressed="${k >= 0}"><i style="background:${hex(i)}"></i><span>${teamHTML(i)}</span>${k >= 0 ? `<span class="n">${k + 1}</span>` : ''}</button>` }).join('');
+        $('#ord').innerHTML = RULE.slice(0, activeTeams().length).map((r, k) => { const i = pick[k]; return `<li><span class="n">${k + 1}</span>${i !== undefined ? `<i style="background:${hex(i)}"></i><span class="nm">${teamHTML(i)}</span>` : '<span class="nm" style="color:#9a93ad">chưa chọn</span>'}<span class="rl">${r}</span></li>` }).join('');
         $('#err').textContent = ''
       }
       $('#teams').onclick = e => {
@@ -1798,7 +1906,12 @@
         }
         pendingNew = fresh; const r = fresh ? 1 : round; $('#sh').textContent = `Vòng ${r}: chọn thứ tự đi`; $('#go').textContent = `Bắt đầu vòng ${r}`;
         clearFocus(fresh ? 1 : null);
-        P.forEach((_, i) => toks[i].ring.visible = false); msg(fresh ? 'Chọn thứ tự đi để bắt đầu' : `Hết vòng! Chọn thứ tự đi cho vòng ${r}`); pick = []; renderOrd(); $('#setup').hidden = false; $('#teams button').focus()
+        P.forEach((_, i) => toks[i].ring.visible = false); msg(fresh ? 'Chọn thứ tự đi để bắt đầu' : `Hết vòng! Chọn thứ tự đi cho vòng ${r}`); pick = [];
+        $('#setup').hidden = false;
+        $('#editTeams').hidden = !fresh;
+        if (fresh) return showTeams();
+        renderOrd();
+        $('#teams button').focus()
       }
       $('#go').onclick = () => {
         if (pick.length < activeTeams().length) { $('#err').textContent = 'Bấm chọn đủ các đội nhé'; return } order = pick.slice(); $('#setup').hidden = true; ti = 0; turn = order[0]; started = true;
@@ -1863,7 +1976,7 @@
         skyG.position.copy(cam.position); scene.fog.near = D * .8 + 10; scene.fog.far = D + 75;
         composer.render()
       }
-      renderChips(); setTurn(); msg('Chọn thứ tự đi để bắt đầu');
+      renderChips(); setTurn(); msg('Chọn tên và màu cho bốn nhóm');
       frame();
       const ld = $('#load'); ld.classList.add('gone'); setTimeout(() => ld.remove(), 800);
       setTimeout(() => openSetup(true), RM ? 0 : 1600);
