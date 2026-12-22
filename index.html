@@ -1519,6 +1519,89 @@
       const fly = (el, frames, duration, delay = 0) => RM ? Promise.resolve() :
         el.animate(frames, { duration, delay, easing: 'cubic-bezier(.22,.8,.28,1)', fill: 'backwards' }).finished;
 
+      async function dissolveCard(button) {
+        if (RM) return;
+        const front = button.querySelector('.front');
+        const { width, height } = button.getBoundingClientRect();
+        // Mặt nạ cao gấp 2,5 lần lá bài. Mép tan chạy từ dưới lên theo từng cột.
+        const [mask, ink] = cnv(160, 560);
+        const edge = Array.from({ length: mask.width }, (_, x) =>
+          .5 + .026 * Math.sin(x * .09) + .014 * Math.sin(x * .24) + .04 * (Math.random() - .5));
+        edge.forEach((y, x) => {
+          const line = Math.round(y * mask.height);
+          ink.fillRect(x, 0, 1, line - 10);
+          for (let j = -10; j <= 10; j++) {
+            if (Math.random() > (j + 10) / 20) ink.fillRect(x, line + j, 1, 1);
+          }
+        });
+        const texture = new Image();
+        const loaded = await new Promise(resolve => {
+          texture.onload = () => resolve(true);
+          texture.onerror = () => resolve(false);
+          texture.src = mask.toDataURL();
+        });
+        if (!loaded) {
+          await fly(front, [{ opacity: 1 }, { opacity: 0 }], 420);
+          return;
+        }
+        front.style.maskImage = 'url(' + texture.src + ')';
+        front.style.maskSize = '100% 250%';
+        front.style.maskRepeat = 'no-repeat';
+
+        const scale = Math.min(2, devicePixelRatio);
+        const [dust, ctx] = cnv(Math.ceil(width * 2 * scale), Math.ceil(height * 2 * scale));
+        dust.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);' +
+          'pointer-events:none;z-index:2;width:' + width * 2 + 'px;height:' + height * 2 + 'px';
+        stage.append(dust);
+        ctx.scale(scale, scale);
+        ctx.translate(width / 2, height / 2);
+        const sweep = 800;
+        const colors = ['#fffde6', '#ffdb74', '#ffb64c', '#e3baff'];
+        const particles = Array.from({ length: 640 }, (_, n) => {
+          const x = Math.random(), y = Math.random();
+          const boundary = edge[Math.floor(x * edge.length)] * 2.5;
+          return {
+            x, y, start: (boundary - y) / 1.5 * sweep, life: 260 + Math.random() * 300,
+            dx: (x - .5) * .46 + (Math.random() - .5) * .35,
+            rise: .12 + Math.random() * .32, size: 1 + Math.random() * 2.5,
+            color: colors[n % colors.length], star: n % 13 === 0
+          };
+        });
+        try {
+          const start = performance.now();
+          await new Promise(resolve => {
+            function frame(now) {
+              const elapsed = Math.max(0, now - start);
+              front.style.maskPosition = '0 ' + Math.min(100, elapsed / sweep * 100) + '%';
+              ctx.clearRect(-width / 2, -height / 2, width * 2, height * 2);
+              for (const p of particles) {
+                const t = (elapsed - p.start) / p.life;
+                if (t < 0 || t >= 1) continue;
+                const x = width * (p.x + p.dx * t + .035 * Math.sin(t * 6 + p.y * 12) * t);
+                const y = height * (p.y - p.rise * t * t);
+                const r = p.size * (1 - t * .7);
+                ctx.globalAlpha = 1 - t * t;
+                ctx.fillStyle = p.color;
+                if (p.star) {
+                  ctx.shadowBlur = 8;
+                  ctx.shadowColor = p.color;
+                  ctx.font = Math.round(r * 8) + 'px serif';
+                  ctx.fillText('✦', x, y);
+                  ctx.shadowBlur = 0;
+                } else {
+                  ctx.fillRect(x, y, r, r);
+                }
+              }
+              if (elapsed < sweep + 520) requestAnimationFrame(frame);
+              else resolve();
+            }
+            requestAnimationFrame(frame);
+          });
+        } finally {
+          dust.remove();
+        }
+      }
+
       async function drawCard(i) {
         if (!remaining.length) { msg('Đã hết bài Ấy!'); await wait(1100); return null }
         clearFocus();
@@ -1591,7 +1674,7 @@
         remaining.splice(remaining.indexOf(card), 1);
         deck.visible = remaining.length > 0;
         SFX.ding();
-        await fly(chosen, [{ transform: flipped }, { transform: flipped + ' scale(1.1)', filter: 'brightness(1.6)' }, { transform: flipped + ' scale(.1) rotate(24deg)', opacity: 0 }], 480);
+        await dissolveCard(chosen);
         cardResize.disconnect();
         chosen.remove(); stage.close(); promptEl.hidden = false;
         msg(P[i].n + ' · ' + reward);
