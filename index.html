@@ -1241,7 +1241,7 @@
       //       /* ---------- bake every static mesh into one mesh per material ---------- */
 
       // Dữ liệu mẫu. Mỗi lá có text và MỘT trong hai trường:
-      // move: số ô tiến (+) hoặc lùi (-), to: ô đích từ 1 đến 32.
+      // move: số ô tiến (+) hoặc lùi (-), to: ô đích từ 0 đến 32 (0 là ô bắt đầu).
       const AY_CARDS = [
         { text: 'Mẫu 1', move: 2 },
         { text: 'Mẫu 2', move: -3 },
@@ -1648,7 +1648,7 @@
           }, rest], 520)
           : fly(b, [rest, fromDeck(b)], 420)));
         hand.replaceChildren();
-        const reward = card.to != null ? 'Đến ô ' + card.to : (card.move > 0 ? 'Tiến ' : 'Lùi ') + Math.abs(card.move) + ' ô';
+        const reward = card.to === 0 ? 'Đi về ô bắt đầu' : card.to != null ? 'Đến ô ' + card.to : (card.move > 0 ? 'Tiến ' : 'Lùi ') + Math.abs(card.move) + ' ô';
         chosen.removeAttribute('aria-label');
         chosen.insertAdjacentHTML('beforeend', '<span class="side front"><b>✦  ẤY  ✦</b><span></span><strong></strong><small>Bấm để thực hiện</small></span>');
         const description = chosen.querySelector('.front span');
