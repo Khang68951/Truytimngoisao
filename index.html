@@ -1676,7 +1676,7 @@
           const j = Math.floor(Math.random() * (k + 1));
           [offer[k], offer[j]] = [offer[j], offer[k]];
         }
-        const buttons = offer.slice(0, 5).map((_, k) => {
+        const buttons = Array.from({ length: 5 }, (_, k) => {
           const b = document.createElement('button');
           b.className = 'draw'; b.disabled = true;
           b.setAttribute('aria-label', 'Lá bài ' + (k + 1));
@@ -1697,7 +1697,8 @@
         const chosen = await new Promise(resolve => {
           buttons.forEach(b => { b.disabled = false; b.onclick = () => resolve(b) });
         });
-        const card = offer[buttons.indexOf(chosen)];
+        // Keep five backs without reusing a spent card before the deck resets.
+        const card = offer[buttons.indexOf(chosen) % offer.length];
         buttons.forEach(b => { b.disabled = true; b.onclick = null });
         promptEl.hidden = true;
         const before = chosen.getBoundingClientRect();
