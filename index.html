@@ -1668,7 +1668,7 @@
       }
 
       async function drawCard(i) {
-        if (!remaining.length) { msg('Đã hết bài Ấy!'); await wait(1100); return null }
+        if (!AY_CARDS.length) return null;
         clearFocus();
         await wait(RM ? 0 : 850);
         const offer = remaining.slice();
@@ -1737,7 +1737,7 @@
         await new Promise(resolve => chosen.onclick = resolve);
         chosen.disabled = true;
         remaining.splice(remaining.indexOf(card), 1);
-        deck.visible = remaining.length > 0;
+        if (!remaining.length) remaining = AY_CARDS.slice();
         SFX.ding();
         await dissolveCard(chosen);
         cardResize.disconnect();
