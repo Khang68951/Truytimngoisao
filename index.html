@@ -1779,27 +1779,39 @@
       }
       async function resolveTile(i) {
         const t = toks[i];
-        // Thưởng và bẫy chỉ tính một lần. Nếu đáp xuống Ấy thì vẫn rút bài.
-        const s = special[t.pos];
-        if (s) {
-          tileFx(t.pos, s); msg(P[i].n + (s > 0 ? ' được tiến ' : ' bị lùi ') + Math.abs(s) + ' ô');
-          await wait(650);
-          for (let k = 1; k <= Math.abs(s); k++) lightTile(t.pos + Math.sign(s) * k, s > 0 ? GOLD : ICE);
-          for (let k = 0; k < Math.abs(s); k++) await hop(i, Math.sign(s), s < 0);
-          if (s < 0) face(i, t.pos);
-        }
-        while (ayTiles.has(t.pos)) {
-          const card = await drawCard(i);
-          if (!card) break;
-          const target = Math.max(0, Math.min(N, card.to ?? (t.pos + card.move)));
-          if (target === t.pos) break;
-          const dir = Math.sign(target - t.pos);
-          tileFx(t.pos, dir); lightTile(target, dir > 0 ? GOLD : ICE);
-          if (card.to != null) {
+        const visited = new Set();
+        while (t.pos > 0 && t.pos < N) {
+          const from = t.pos;
+          let target, direct = false;
+          if (ayTiles.has(from)) {
+            const card = await drawCard(i);
+            if (!card) return;
+            // A new card can send us back through the same tiles.
+            visited.clear();
+            direct = card.to != null;
+            target = card.to ?? (from + card.move);
+          } else {
+            const steps = special[from];
+            if (!steps || visited.has(from)) return;
+            visited.add(from);
+            target = from + steps;
+          }
+          target = Math.max(0, Math.min(N, target));
+          if (!Number.isInteger(target) || target === from) return;
+          const dir = Math.sign(target - from);
+          tileFx(from, dir);
+          if (!ayTiles.has(from)) {
+            msg(P[i].n + (dir > 0 ? ' được tiến ' : ' bị lùi ') + Math.abs(target - from) + ' ô');
+            await wait(650);
+          }
+          const color = dir > 0 ? GOLD : ICE;
+          if (direct) {
+            lightTile(target, color);
             await jump(i, spot(i, target), .95, 4);
             t.pos = target; landTile(target); setProg(i);
           } else {
             setFocus(t.g.position, .62, t.g);
+            for (let k = from + dir; k !== target + dir; k += dir) lightTile(k, color);
             while (t.pos !== target) await hop(i, dir, dir < 0);
           }
           face(i, target);
