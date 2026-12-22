@@ -869,7 +869,7 @@
       background: linear-gradient(#fffdf3, #ffedce);
       color: #311952;
       text-shadow: none;
-      font-size: clamp(16px, min(5.8vw, 3.8vh), 28px);
+      font-size: min(5.8vw, 3.8vh, 28px);
       line-height: 1.25;
       padding: 9%;
       overflow-wrap: anywhere
@@ -894,8 +894,11 @@
     }
 
     .front span {
-      overflow: auto;
-      max-height: 48%
+      flex: none;
+      width: 100%;
+      white-space: pre-line;
+      line-height: 1.35;
+      text-align: center
     }
 
     #results {
@@ -1565,7 +1568,19 @@
         const reward = card.to != null ? 'Đến ô ' + card.to : (card.move > 0 ? 'Tiến ' : 'Lùi ') + Math.abs(card.move) + ' ô';
         chosen.removeAttribute('aria-label');
         chosen.insertAdjacentHTML('beforeend', '<span class="side front"><b>✦  ẤY  ✦</b><span></span><strong></strong><small>Bấm để thực hiện</small></span>');
-        chosen.querySelector('.front span').textContent = card.text;
+        const description = chosen.querySelector('.front span');
+        description.textContent = card.text;
+        function fitDescription() {
+          description.style.fontSize = '';
+          let size = parseFloat(getComputedStyle(description).fontSize);
+          const limit = description.parentElement.clientHeight * .4;
+          while (description.offsetHeight > limit && size > 1) {
+            description.style.fontSize = (--size) + 'px';
+          }
+        }
+        fitDescription();
+        const cardResize = new ResizeObserver(fitDescription);
+        cardResize.observe(description.parentElement);
         chosen.querySelector('strong').textContent = reward;
         const flipped = 'perspective(950px) rotateY(180deg)';
         chosen.style.transform = flipped;
@@ -1577,6 +1592,7 @@
         deck.visible = remaining.length > 0;
         SFX.ding();
         await fly(chosen, [{ transform: flipped }, { transform: flipped + ' scale(1.1)', filter: 'brightness(1.6)' }, { transform: flipped + ' scale(.1) rotate(24deg)', opacity: 0 }], 480);
+        cardResize.disconnect();
         chosen.remove(); stage.close(); promptEl.hidden = false;
         msg(P[i].n + ' · ' + reward);
         return card;
