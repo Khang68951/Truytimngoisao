@@ -685,6 +685,30 @@
       }
     }
 
+    #swapDialog { overflow-y: auto; align-items: safe center; padding: 18px }
+    #swapDialog section {
+      width: min(100%, 410px); text-align: center; padding: 20px;
+      border: 3px solid #ffe09b; border-radius: 24px;
+      background: radial-gradient(ellipse at top, #7944ad, #33195c);
+      box-shadow: 0 9px 0 #201335, 0 20px 50px #100626aa
+    }
+    #swapDialog h2 { margin: 0; font-size: 28px; color: #ffe09b }
+    #swapDialog p { margin: 0 0 16px; overflow-wrap: anywhere; font-weight: 700 }
+    #swapTeams { display: grid; gap: 12px }
+    #swapTeams button {
+      display: flex; align-items: center; gap: 10px; padding: 12px;
+      border: 2px solid var(--ink); border-radius: 16px;
+      background: #fffaf0; color: var(--ink); box-shadow: 0 4px var(--ink);
+      font: 800 18px "Baloo 2", sans-serif; cursor: pointer; text-align: left
+    }
+    #swapTeams button:enabled:is(:hover, :focus-visible) { background: #ffebad; transform: translateY(-2px) }
+    #swapTeams button:disabled { opacity: .6; cursor: default }
+    #swapTeams i {
+      width: 24px; height: 24px; flex: none; border-radius: 50%;
+      border: 2px solid var(--ink); box-shadow: inset -3px -4px #0002
+    }
+    #swapTeams span { overflow-wrap: anywhere }
+    #swapTeams small { margin-left: auto; flex: none; color: #654876 }
     dialog.stage {
       background: radial-gradient(ellipse, #43257388, #0c1234d9);
       color: white;
@@ -1051,6 +1075,13 @@
     <h2 id="prompt"></h2>
     <div id="hand"></div>
   </dialog>
+  <dialog id="swapDialog" class="stage" aria-labelledby="swapTitle" aria-describedby="swapPrompt">
+    <section>
+      <h2 id="swapTitle">✦ Đổi vị trí ✦</h2>
+      <p id="swapPrompt"></p>
+      <div id="swapTeams"></div>
+    </section>
+  </dialog>
   <dialog id="results" class="stage" aria-labelledby="resultTitle">
     <section>
       <h2 id="resultTitle">🏆 Bảng xếp hạng</h2>
@@ -1305,9 +1336,10 @@
       //
       //       /* ---------- bake every static mesh into one mesh per material ---------- */
 
-      // Dữ liệu mẫu. Mỗi lá có text và MỘT trong hai trường:
+      // Dữ liệu mẫu. Mỗi lá có text và MỘT trong ba trường (swap: true để đổi vị trí):
       // move: số ô tiến (+) hoặc lùi (-), to: ô đích từ 0 đến 32 (0 là ô bắt đầu).
       const AY_CARDS = [
+        { text: 'Chọn một nhóm khác để đổi chỗ với nhóm bạn.', swap: true },
         { text: 'Mẫu 1', move: 2 },
         { text: 'Mẫu 2', move: -3 },
         { text: 'Mẫu 3', to: 7 },
@@ -1671,7 +1703,12 @@
         if (!AY_CARDS.length) return null;
         clearFocus();
         await wait(RM ? 0 : 850);
-        const offer = remaining.slice();
+        // Once only one team remains, a swap is no longer playable.
+        const canSwap = activeTeams().length > 1;
+        const playable = card => !card.swap || canSwap;
+        if (!remaining.some(playable)) remaining = AY_CARDS.slice();
+        const offer = remaining.filter(playable);
+        if (!offer.length) return null;
         for (let k = offer.length - 1; k > 0; k--) {
           const j = Math.floor(Math.random() * (k + 1));
           [offer[k], offer[j]] = [offer[j], offer[k]];
@@ -1714,7 +1751,7 @@
           }, rest], 520)
           : fly(b, [rest, fromDeck(b)], 420)));
         hand.replaceChildren();
-        const reward = card.to === 0 ? 'Đi về ô bắt đầu' : card.to != null ? 'Đến ô ' + card.to : (card.move > 0 ? 'Tiến ' : 'Lùi ') + Math.abs(card.move) + ' ô';
+        const reward = card.swap ? 'Đổi vị trí' : card.to === 0 ? 'Đi về ô bắt đầu' : card.to != null ? 'Đến ô ' + card.to : (card.move > 0 ? 'Tiến ' : 'Lùi ') + Math.abs(card.move) + ' ô';
         chosen.removeAttribute('aria-label');
         chosen.insertAdjacentHTML('beforeend', '<span class="side front"><b>✦  ẤY  ✦</b><span></span><strong></strong><small>Bấm để thực hiện</small></span>');
         const description = chosen.querySelector('.front span');
@@ -1778,6 +1815,43 @@
       function lockTurn(value) {
         busy = $('#finish').disabled = $('#roll').disabled = $('#goMove').disabled = value;
       }
+      const swapDialog = $('#swapDialog');
+      swapDialog.oncancel = e => e.preventDefault();
+      async function swapPositions(i) {
+        const options = $('#swapTeams');
+        $('#swapPrompt').textContent = P[i].n + ' · Ô ' + toks[i].pos + ' — Chọn nhóm để đổi chỗ';
+        options.innerHTML = teamColors.filter(j => j !== i).map(j => `
+          <button data-team="${j}" ${toks[j].home ? 'disabled' : ''}>
+            <i style="background:${hex(j)}"></i><span>${teamHTML(j)}</span>
+            <small>${toks[j].home ? 'Đã về đích' : 'Ô ' + toks[j].pos}</small>
+          </button>`).join('');
+        swapDialog.showModal();
+        const j = await new Promise(resolve => {
+          options.onclick = e => {
+            const b = e.target.closest('button:enabled');
+            if (b) resolve(Number(b.dataset.team));
+          };
+        });
+        options.onclick = null;
+        swapDialog.close();
+
+        const a = toks[i], b = toks[j];
+        msg(P[i].n + ' ⇄ ' + P[j].n + ' · Đổi vị trí');
+        SFX.star();
+        await Promise.all([
+          jump(i, spot(i, b.pos), RM ? .2 : 1, RM ? 0 : 5),
+          jump(j, spot(j, a.pos), RM ? .2 : 1, RM ? 0 : 2.5)
+        ]);
+        [a.pos, b.pos] = [b.pos, a.pos];
+        b.reached = performance.now();
+        for (const k of [i, j]) {
+          face(k, toks[k].pos);
+          setProg(k);
+          landTile(toks[k].pos);
+        }
+        await wait(450);
+      }
+
       async function resolveTile(i) {
         const t = toks[i];
         const visited = new Set();
@@ -1787,6 +1861,7 @@
           if (ayTiles.has(from)) {
             const card = await drawCard(i);
             if (!card) return;
+            if (card.swap) return swapPositions(i);
             // A new card can send us back through the same tiles.
             visited.clear();
             direct = card.to != null;
