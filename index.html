@@ -1038,7 +1038,17 @@
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     {
-      try { await document.fonts.load('800 40px "Baloo 2"'); await document.fonts.load('700 20px "Baloo 2"') } catch (e) { }
+      // Load both Vietnamese and Latin glyphs before drawing the canvas textures.
+      const boardLabels = 'Ấy GO Đích · 32 Sao soi đường Trượt tuyết +0123456789-';
+      let boardFont = '"Baloo 2", Arial, sans-serif';
+      try {
+        const faces = await Promise.all([700, 800].map(weight =>
+          document.fonts.load(weight + ' 40px "Baloo 2"', boardLabels)
+        ));
+        if (faces.some(group => !group.length)) boardFont = 'Arial, sans-serif';
+      } catch {
+        boardFont = 'Arial, sans-serif';
+      }
       const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const $ = s => document.querySelector(s);
       const N = 32;
@@ -1148,12 +1158,12 @@
         if (!corner) { g.fillStyle = BAND[sd]; g.fillRect(0, 0, 256, 58); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, 256, 14) }
         g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1d1530';
         const main = start ? 'GO' : ay ? 'Ấy' : s ? (s > 0 ? '+' + s : String(s)) : String(k), sub = start ? 'Đích · 32' : s ? subOf(k, s) : '';
-        if (s > 0) { g.fillStyle = '#ffc93c'; g.font = '800 64px "Baloo 2",sans-serif'; g.fillText('★', 128, corner ? 60 : 96) }
-        if (s < 0) { g.fillStyle = '#5ab4ff'; g.font = '800 56px "Baloo 2",sans-serif'; g.fillText('❄', 128, corner ? 60 : 96) }
-        g.font = `800 ${s ? 70 : ay ? 106 : corner ? 78 : 84}px "Baloo 2",sans-serif`; g.fillStyle = start || ay ? '#fff' : '#1d1530'; g.fillText(main, 128, s ? 160 : start ? 118 : 150);
-        if (sub) { g.font = '700 30px "Baloo 2",sans-serif'; g.fillText(sub, 128, s ? 214 : 192) }
+        if (s > 0) { g.fillStyle = '#ffc93c'; g.font = '800 64px ' + boardFont; g.fillText('★', 128, corner ? 60 : 96) }
+        if (s < 0) { g.fillStyle = '#5ab4ff'; g.font = '800 56px ' + boardFont; g.fillText('❄', 128, corner ? 60 : 96) }
+        g.font = `800 ${s ? 70 : ay ? 106 : corner ? 78 : 84}px ${boardFont}`; g.fillStyle = start || ay ? '#fff' : '#1d1530'; g.fillText(main, 128, s ? 160 : start ? 118 : ay ? 168 : 150);
+        if (sub) { g.font = '700 30px ' + boardFont; g.fillText(sub, 128, s ? 214 : 192) }
         if (s || ay) {
-          g.fillStyle = corner ? '#1d1530' : '#fff'; g.font = '800 42px "Baloo 2",sans-serif';
+          g.fillStyle = corner ? '#1d1530' : '#fff'; g.font = '800 42px ' + boardFont;
           g.fillText(String(k), corner ? 40 : 128, 34);
         }
         g.strokeStyle = '#1d1530'; g.lineWidth = 8; g.beginPath(); g.roundRect(6, 6, 244, 244, 22); g.stroke(); g.restore();
@@ -1269,9 +1279,9 @@
       ink.strokeStyle = ink.fillStyle = '#ffdf94'; ink.lineWidth = 8;
       ink.beginPath(); ink.roundRect(14, 14, 372, 532, 32); ink.stroke();
       ink.textAlign = 'center'; ink.textBaseline = 'middle';
-      ink.font = '800 58px "Baloo 2",sans-serif';
+      ink.font = '800 58px ' + boardFont;
       ink.fillText('✦ ★ ✦', 200, 98); ink.fillText('✦ ★ ✦', 200, 462);
-      ink.fillStyle = '#fff4ca'; ink.font = '800 168px "Baloo 2",sans-serif'; ink.fillText('Ấy', 200, 294);
+      ink.fillStyle = '#fff4ca'; ink.font = '800 168px ' + boardFont; ink.fillText('Ấy', 200, 294);
       const backMap = new THREE.CanvasTexture(backCanvas);
       backMap.colorSpace = THREE.SRGBColorSpace;
       const backMat = new THREE.MeshBasicMaterial({ map: backMap });
