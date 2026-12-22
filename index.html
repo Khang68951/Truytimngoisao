@@ -170,7 +170,8 @@
       box-shadow: 0 4px 0 var(--ink), 0 10px 26px #0005
     }
 
-    #roll, #goMove {
+    #roll,
+    #goMove {
       position: relative;
       overflow: hidden;
       pointer-events: auto;
@@ -199,16 +200,19 @@
       pointer-events: none
     }
 
-    #roll:not(:disabled), #goMove:not(:disabled) {
+    #roll:not(:disabled),
+    #goMove:not(:disabled) {
       animation: glow 1.4s ease-in-out infinite alternate
     }
 
-    #roll:active, #goMove:active {
+    #roll:active,
+    #goMove:active {
       transform: translateY(4px);
       box-shadow: 0 2px 0 #8f1d2b
     }
 
-    #roll:disabled, #goMove:disabled {
+    #roll:disabled,
+    #goMove:disabled {
       filter: saturate(.4);
       cursor: wait
     }
@@ -217,7 +221,8 @@
       display: none
     }
 
-    #roll:focus-visible, #goMove:focus-visible {
+    #roll:focus-visible,
+    #goMove:focus-visible {
       outline: 4px solid var(--gold);
       outline-offset: 3px
     }
@@ -627,6 +632,348 @@
         transition: none !important
       }
     }
+
+    #roll {
+      appearance: textfield;
+      -moz-appearance: textfield;
+      width: 108px;
+      text-align: center;
+      cursor: text
+    }
+
+    #roll::-webkit-inner-spin-button,
+    #roll::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0
+    }
+
+    #finish,
+    #again {
+      background: linear-gradient(#fff5c4, #ffc93c);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      color: var(--ink);
+      box-shadow: 0 4px var(--ink);
+      font: 800 17px "Baloo 2", sans-serif;
+      padding: 7px 16px;
+      cursor: pointer
+    }
+
+    #finish {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 6
+    }
+
+    #finish:disabled {
+      opacity: .55;
+      cursor: wait
+    }
+
+    @media(max-width:560px) {
+      #finish {
+        left: 6px;
+        bottom: 10px;
+        font-size: 14px;
+        padding: 6px
+      }
+
+      .hint {
+        max-width: calc(100vw - 180px)
+      }
+    }
+
+    dialog.stage {
+      background: radial-gradient(ellipse, #43257388, #0c1234d9);
+      color: white;
+      border: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      overflow: hidden
+    }
+
+    .stage::backdrop {
+      background: transparent
+    }
+
+    .stage[open] {
+      display: grid;
+      place-items: center
+    }
+
+    #prompt {
+      position: absolute;
+      bottom: 84%;
+      margin: 0;
+      font-size: clamp(18px, 4vmin, 36px);
+      text-align: center;
+      text-shadow: 0 3px 4px #100833
+    }
+
+    #hand {
+      display: flex;
+      gap: min(2vw, 22px);
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 96vw;
+      perspective: 1200px
+    }
+
+    .draw {
+      position: relative;
+      width: min(16vw, 31vh, 180px);
+      aspect-ratio: 5/7;
+      border: none;
+      padding: 0;
+      color: inherit;
+      background: none;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      font: 800 min(6vw, 11vh, 66px) "Baloo 2", sans-serif;
+      transition: translate .2s
+    }
+
+    @media(max-aspect-ratio:3/4) {
+      .draw {
+        width: min(28vw, 21vh)
+      }
+    }
+
+    .draw:enabled:not(.chosen):hover {
+      translate: 0 -10px
+    }
+
+    .draw:focus-visible {
+      outline: none
+    }
+
+    .draw:focus-visible .side {
+      outline: 3px solid #fff8;
+      outline-offset: 5px
+    }
+
+    .move-controls {
+      display: flex;
+      gap: 12px
+    }
+
+    #prompt {
+      background: #201539e6;
+      padding: 4px 18px;
+      border-radius: 16px
+    }
+
+    @media(max-width:700px) {
+      .chips {
+        justify-content: center
+      }
+
+      .chip {
+        font-size: 13px;
+        gap: 3px;
+        padding: 3px 6px
+      }
+
+      .chip .bar,
+      .chip b:empty {
+        display: none
+      }
+
+      .chip i {
+        width: 15px;
+        height: 15px
+      }
+
+      #roll,
+      #goMove {
+        width: 76px;
+        padding: 5px
+      }
+    }
+
+    @media(max-height:740px) and (min-width:720px) {
+      .bot {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px
+      }
+
+      .hint {
+        display: none
+      }
+
+      #msg {
+        max-width: 40vw;
+        font-size: 15px
+      }
+
+      #roll,
+      #goMove {
+        width: 80px;
+        padding: 5px
+      }
+
+      .chip {
+        font-size: 13px;
+        gap: 4px
+      }
+
+      .chip .bar {
+        display: none
+      }
+    }
+
+    .side {
+      position: absolute;
+      inset: 0;
+      border-radius: 9%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      border: 3px solid #ffe09b;
+      box-shadow: 0 6px 0 #301753, 0 12px 24px #10062680, inset 0 0 0 4px #522491, inset 0 0 0 6px #ffdf95;
+      background: radial-gradient(circle, #9956de, #482183);
+      color: #fff5ce;
+      text-shadow: 0 3px #45216e
+    }
+
+    .back:before,
+    .back:after {
+      content: "✦ ★ ✦";
+      font-size: .38em;
+      color: #ffda79
+    }
+
+    .back:after {
+      transform: rotate(180deg)
+    }
+
+    .draw.chosen {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: min(76vw, 44vh, 340px);
+      margin-left: max(-38vw, -22vh, -170px);
+      margin-top: max(-53.2vw, -30.8vh, -238px);
+      z-index: 1
+    }
+
+    .front {
+      transform: rotateY(180deg);
+      background: linear-gradient(#fffdf3, #ffedce);
+      color: #311952;
+      text-shadow: none;
+      font-size: clamp(16px, min(5.8vw, 3.8vh), 28px);
+      line-height: 1.25;
+      padding: 9%;
+      overflow-wrap: anywhere
+    }
+
+    .front b {
+      color: #8244b0;
+      font-size: .75em;
+      letter-spacing: .1em
+    }
+
+    .front strong {
+      background: #522491;
+      color: #fff4ca;
+      border-radius: 14px;
+      padding: .45em .7em
+    }
+
+    .front small {
+      font-size: .65em;
+      color: #654876
+    }
+
+    .front span {
+      overflow: auto;
+      max-height: 48%
+    }
+
+    #results {
+      overflow: auto;
+      text-align: center
+    }
+
+    #results section {
+      width: min(92vw, 460px);
+      padding: 14px;
+      position: relative;
+      z-index: 1
+    }
+
+    #results h2 {
+      margin: 0;
+      color: #ffe189;
+      font-size: clamp(26px, 5vmin, 44px);
+      text-shadow: 0 4px #6c382c
+    }
+
+    #ranks {
+      padding: 0;
+      list-style: none;
+      margin: 12px 0 22px
+    }
+
+    #ranks li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: clamp(16px, 3vmin, 23px);
+      background: #fffaf0;
+      border-radius: 20px;
+      margin: 10px 0;
+      padding: 10px 16px;
+      box-shadow: 0 5px #20193d;
+      animation: reveal .55s cubic-bezier(.2, 1.6, .4, 1) both
+    }
+
+    #ranks li:first-child {
+      background: linear-gradient(110deg, #ffc748, #fff8c9, #ffd55e);
+      box-shadow: 0 5px #bd6824, 0 0 24px #ffbf4777
+    }
+
+    #ranks i {
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+      border: 2px solid #271335;
+      box-shadow: inset 0 3px #fff7
+    }
+
+    #ranks small {
+      margin-left: auto;
+      font-weight: 700
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(30px) rotate(-6deg) scale(.6)
+      }
+    }
+
+    .sparkle {
+      position: fixed;
+      top: -10%;
+      pointer-events: none;
+      animation: rain 3s linear infinite
+    }
+
+    @keyframes rain {
+      to {
+        transform: translate(4vw, 115vh) rotate(540deg)
+      }
+    }
   </style>
 </head>
 
@@ -644,12 +991,27 @@
       <div class="chips" id="chips"></div>
     </div>
     <div class="bot">
-      <div id="msg" aria-live="polite">Đang chuẩn bị…</div><input id="roll" type="number" min="1" max="24" value="1" aria-label="Nhập số ô muốn đi"><button id="goMove">Đi</button>
-      <div class="hint"><span class="m">mỗi vòng chọn lại thứ tự đi · lăn chuột để zoom</span><span class="t">chụm hai ngón để zoom</span></div>
+      <div id="msg" aria-live="polite">Đang chuẩn bị…</div>
+      <div class="move-controls"><input id="roll" type="number" min="1" max="32" value="1"
+          aria-label="Nhập số ô muốn đi"><button id="goMove">Đi</button></div>
+      <div class="hint"><span class="m">mỗi vòng chọn lại thứ tự đi · lăn chuột để zoom</span><span class="t">chụm hai
+          ngón để zoom</span></div>
     </div>
   </div>
   <div id="big" aria-hidden="true"></div>
   <button id="snd" aria-pressed="true" aria-label="Tắt âm thanh">🔊</button>
+  <button id="finish" hidden>Kết thúc</button>
+  <dialog id="drawStage" class="stage" aria-label="Rút bài Ấy">
+    <h2 id="prompt"></h2>
+    <div id="hand"></div>
+  </dialog>
+  <dialog id="results" class="stage" aria-labelledby="resultTitle">
+    <section>
+      <h2 id="resultTitle">🏆 Bảng xếp hạng</h2>
+      <ol id="ranks"></ol>
+      <button id="again">Chơi ván mới</button>
+    </section>
+  </dialog>
   <div id="setup" hidden>
     <div class="card" role="dialog" aria-labelledby="sh">
       <h2 id="sh">Vòng 1: chọn thứ tự đi</h2>
@@ -676,14 +1038,14 @@
       try { await document.fonts.load('800 40px "Baloo 2"'); await document.fonts.load('700 20px "Baloo 2"') } catch (e) { }
       const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const $ = s => document.querySelector(s);
-      const N = 24;
+      const N = 32;
       const P = [{ n: 'Đỏ', c: 0xff5d73 }, { n: 'Xanh', c: 0x3fa9ff }, { n: 'Lá', c: 0x5fd068 }, { n: 'Vàng', c: 0xffcf3f }];
       let order = [0, 1, 2, 3], ti = 0, round = 1, pendingNew = true, toks = null, started = false;
       const RULE = ['Nhập số ô muốn đi', 'Nhập số ô muốn đi', 'Nhập số ô muốn đi', 'Nhập số ô muốn đi'], SHORT = ['', '', '', '']; let pick = [];
       const hex = i => '#' + P[i].c.toString(16).padStart(6, '0');
-      const pct = i => toks ? (toks[i].home ? 100 : Math.round(toks[i].pos / (N - 1) * 100)) : 0;
-      function renderChips() { $('#chips').innerHTML = `<div class="chip rd">Vòng ${round}</div>` + order.map((i, k) => `<div class="chip" id="c${i}"><i style="background:${hex(i)}"></i>${k + 1}. ${P[i].n} <b>${SHORT[k]}</b><span class="bar"><span id="p${i}" style="background:${hex(i)};width:${pct(i)}%"></span></span><b id="s${i}">${toks ? toks[i].pos : 0}/24</b></div>`).join('') }
-      function setProg(i) { $('#s' + i).textContent = toks[i].home ? '★ về hang' : `${toks[i].pos}/24`; $('#p' + i).style.width = pct(i) + '%' }
+      const pct = i => toks ? Math.round(toks[i].pos / N * 100) : 0;
+      function renderChips() { $('#chips').innerHTML = `<div class="chip rd">Vòng ${round}</div>` + [...order, ...P.map((_, i) => i).filter(i => !order.includes(i))].map((i, k) => `<div class="chip" id="c${i}"><i style="background:${hex(i)}"></i>${k + 1}. ${P[i].n} <b>${SHORT[k]}</b><span class="bar"><span id="p${i}" style="background:${hex(i)};width:${pct(i)}%"></span></span><b id="s${i}">${toks ? toks[i].pos : 0}/${N}</b></div>`).join('') }
+      function setProg(i) { $('#s' + i).textContent = toks[i].home ? '★ về hang' : `${toks[i].pos}/${N}`; $('#p' + i).style.width = pct(i) + '%' }
       renderChips();
 
       /* ---------- renderer + post-processing ---------- */
@@ -764,33 +1126,39 @@
 
       /* ---------- perimeter tiles: one texture atlas, merged later ---------- */
       const C = [[8, 8], [-8, 8], [-8, -8], [8, -8]], ROT = [0, -Math.PI / 2, Math.PI, Math.PI / 2], BAND = ['#d7263d', '#1f7a4a', '#d7263d', '#1f7a4a'];
-      const special = { 3: 2, 6: 3, 9: -2, 12: -3, 15: 2, 18: 3, 21: -3 };
-      const subOf = (k, s) => k === 6 ? 'Ngôi sao' : k === 12 ? 'Trượt tuyết' : k === 18 ? 'Hộp quà' : s > 0 ? 'Sao soi đường' : 'Trượt tuyết';
+      const ayTiles = new Set([2, 6, 10, 14, 18, 22, 26, 30]);
+      const special = { 1: 1, 4: 1, 5: -3, 8: 2, 9: -4, 12: 1, 13: -5, 16: 2, 17: -4, 20: 1, 21: -5, 24: 2, 25: -6, 28: 1, 29: -6 };
+      const subOf = (k, s) => s > 0 ? 'Sao soi đường' : 'Trượt tuyết';
       const tileTop = [];
       const [atlas, ag] = cnv(2048, 1024);
       const atex = new THREE.CanvasTexture(atlas); atex.colorSpace = THREE.SRGBColorSpace; atex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       const tileM = new THREE.MeshStandardMaterial({ map: atex, roughness: .8 });
       for (let k = 0; k < N; k++) {
-        const sd = Math.floor(k / 6), t = k % 6, a = C[sd], b = C[(sd + 1) % 4], x = a[0] + (b[0] - a[0]) * t / 6, z = a[1] + (b[1] - a[1]) * t / 6;
-        const s = special[k], corner = t === 0, start = k === 0, end = k === N - 1;
-        add(RB(2.6, .2, 2.6, .08), M(0x1d1530), x, .4, z);
-        add(RB(2.5, .3, 2.5, .1), end ? M(0xffffff, { emissive: 0x7a5200, emissiveIntensity: .6 }) : M(0xffffff), x, .55, z);
+        const sd = Math.floor(k / 8), t = k % 8, a = C[sd], b = C[(sd + 1) % 4], x = a[0] + (b[0] - a[0]) * t / 8, z = a[1] + (b[1] - a[1]) * t / 8;
+        const s = special[k], corner = t === 0, start = k === 0, ay = ayTiles.has(k);
+        add(RB(1.98, .2, 1.98, .08), M(0x1d1530), x, .4, z);
+        add(RB(1.92, .3, 1.92, .1), start ? M(0xffffff, { emissive: 0x7a5200, emissiveIntensity: .6 }) : M(0xffffff), x, .55, z);
         tileTop.push(new THREE.Vector3(x, .7, z));
         const col = k % 8, row = Math.floor(k / 8), g = ag; g.save(); g.translate(col * 256, row * 256);
-        g.fillStyle = start ? '#2fae66' : end ? '#ffd34d' : s > 0 ? '#fff0b8' : s < 0 ? '#cfe9ff' : '#fffaf2'; g.fillRect(0, 0, 256, 256);
+        g.fillStyle = start ? '#2fae66' : ay ? '#7134b7' : s > 0 ? '#fff0b8' : s < 0 ? '#cfe9ff' : '#fffaf2'; g.fillRect(0, 0, 256, 256);
         const vg = g.createRadialGradient(128, 100, 20, 128, 128, 200); vg.addColorStop(0, 'rgba(255,255,255,.35)'); vg.addColorStop(1, 'rgba(20,10,40,.10)'); g.fillStyle = vg; g.fillRect(0, 0, 256, 256);
-        if (!corner && !end) { g.fillStyle = BAND[sd]; g.fillRect(0, 0, 256, 58); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, 256, 14) }
+        if (!corner) { g.fillStyle = BAND[sd]; g.fillRect(0, 0, 256, 58); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, 256, 14) }
         g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1d1530';
-        const main = start ? 'GO' : end ? 'ĐÍCH' : s ? (s > 0 ? '+' + s : String(s)) : String(k), sub = start ? 'Xuất phát' : end ? 'vào hang đá' : s ? subOf(k, s) : '';
+        const main = start ? 'GO' : ay ? 'Ấy' : s ? (s > 0 ? '+' + s : String(s)) : String(k), sub = start ? 'Đích · 32' : s ? subOf(k, s) : '';
         if (s > 0) { g.fillStyle = '#ffc93c'; g.font = '800 64px "Baloo 2",sans-serif'; g.fillText('★', 128, corner ? 60 : 96) }
         if (s < 0) { g.fillStyle = '#5ab4ff'; g.font = '800 56px "Baloo 2",sans-serif'; g.fillText('❄', 128, corner ? 60 : 96) }
-        g.font = `800 ${s ? 70 : corner || end ? 78 : 84}px "Baloo 2",sans-serif`; g.fillStyle = start ? '#fff' : '#1d1530'; g.fillText(main, 128, s ? 160 : end || start ? 118 : 150);
+        g.font = `800 ${s ? 70 : ay ? 106 : corner ? 78 : 84}px "Baloo 2",sans-serif`; g.fillStyle = start || ay ? '#fff' : '#1d1530'; g.fillText(main, 128, s ? 160 : start ? 118 : 150);
         if (sub) { g.font = '700 30px "Baloo 2",sans-serif'; g.fillText(sub, 128, s ? 214 : 192) }
+        if (s || ay) {
+          g.fillStyle = corner ? '#1d1530' : '#fff'; g.font = '800 42px "Baloo 2",sans-serif';
+          g.fillText(String(k), corner ? 40 : 128, 34);
+        }
         g.strokeStyle = '#1d1530'; g.lineWidth = 8; g.beginPath(); g.roundRect(6, 6, 244, 244, 22); g.stroke(); g.restore();
-        const pg = new THREE.PlaneGeometry(2.36, 2.36), uv = pg.attributes.uv; for (let j = 0; j < uv.count; j++)uv.setXY(j, (col + uv.getX(j)) / 8, (3 - row + uv.getY(j)) / 4);
+        const pg = new THREE.PlaneGeometry(1.84, 1.84), uv = pg.attributes.uv; for (let j = 0; j < uv.count; j++)uv.setXY(j, (col + uv.getX(j)) / 8, (3 - row + uv.getY(j)) / 4);
         const grp = new THREE.Group(); grp.position.set(x, .705, z); grp.rotation.y = ROT[sd]; scene.add(grp);
         add(pg, tileM, 0, 0, 0, grp).rotation.x = -Math.PI / 2;
       }
+      tileTop.push(tileTop[0]); // Đủ 32 bước sẽ quay lại GO và vào hang.
       atex.needsUpdate = true;
 
       /* ---------- string lights (1 instanced draw call) ---------- */
@@ -861,13 +1229,57 @@
       }
       CAST = true;
 
-//       /* ---------- dice tray ---------- */
-//       const TX = 0, TZ = 3.7, TW = 8.2, TD = 4.2, FL = .4;
-//       add(RB(TW, .2, TD, .06), M(0x1f7a4a, { roughness: 1 }), TX, FL + .1, TZ);
-//       const walls = [[TX, TZ - TD / 2, TW + .5, .5], [TX, TZ + TD / 2, TW + .5, .5], [TX - TW / 2, TZ, .5, TD], [TX + TW / 2, TZ, .5, TD]];
-//       walls.forEach(([x, z, w, d]) => { add(RB(w, .9, d, .08), M(0x7a4a2a, { roughness: .6 }), x, FL + .45, z); add(RB(w + .06, .18, d + .06, .08), snowM, x, FL + .95, z) });
-// 
-//       /* ---------- bake every static mesh into one mesh per material ---------- */
+      //       /* ---------- dice tray ---------- */
+      //       const TX = 0, TZ = 3.7, TW = 8.2, TD = 4.2, FL = .4;
+      //       add(RB(TW, .2, TD, .06), M(0x1f7a4a, { roughness: 1 }), TX, FL + .1, TZ);
+      //       const walls = [[TX, TZ - TD / 2, TW + .5, .5], [TX, TZ + TD / 2, TW + .5, .5], [TX - TW / 2, TZ, .5, TD], [TX + TW / 2, TZ, .5, TD]];
+      //       walls.forEach(([x, z, w, d]) => { add(RB(w, .9, d, .08), M(0x7a4a2a, { roughness: .6 }), x, FL + .45, z); add(RB(w + .06, .18, d + .06, .08), snowM, x, FL + .95, z) });
+      //
+      //       /* ---------- bake every static mesh into one mesh per material ---------- */
+
+      // Dữ liệu mẫu. Mỗi lá có text và MỘT trong hai trường:
+      // move: số ô tiến (+) hoặc lùi (-), to: ô đích từ 1 đến 32.
+      const AY_CARDS = [
+        { text: 'Mẫu 1', move: 2 },
+        { text: 'Mẫu 2', move: -3 },
+        { text: 'Mẫu 3', to: 16 },
+        { text: 'Mẫu 4', move: 1 },
+        { text: 'Mẫu 5', move: -2 },
+        { text: 'Mẫu 6', to: 24 },
+        { text: 'Mẫu 7', move: 3 },
+        { text: 'Mẫu 8', move: -4 },
+        { text: 'Mẫu 9', to: 8 },
+        { text: 'Mẫu 10', move: 2 },
+        { text: 'Mẫu 11', move: -1 },
+        { text: 'Mẫu 12', to: 20 },
+        { text: 'Mẫu 13', move: 1 },
+        { text: 'Mẫu 14', move: -5 },
+        { text: 'Mẫu 15', to: 12 },
+        { text: 'Mẫu 16', move: 3 }
+      ];
+      let remaining = AY_CARDS.slice();
+      const deck = new THREE.Group();
+      deck.position.set(0, .4, 3.7);
+      scene.add(deck);
+      const [backCanvas, ink] = cnv(400, 560);
+      ink.fillStyle = '#652aa5'; ink.fillRect(0, 0, 400, 560);
+      ink.strokeStyle = ink.fillStyle = '#ffdf94'; ink.lineWidth = 8;
+      ink.beginPath(); ink.roundRect(14, 14, 372, 532, 32); ink.stroke();
+      ink.textAlign = 'center'; ink.textBaseline = 'middle';
+      ink.font = '800 58px "Baloo 2",sans-serif';
+      ink.fillText('✦ ★ ✦', 200, 98); ink.fillText('✦ ★ ✦', 200, 462);
+      ink.fillStyle = '#fff4ca'; ink.font = '800 168px "Baloo 2",sans-serif'; ink.fillText('Ấy', 200, 294);
+      const backMap = new THREE.CanvasTexture(backCanvas);
+      backMap.colorSpace = THREE.SRGBColorSpace;
+      const backMat = new THREE.MeshBasicMaterial({ map: backMap });
+      // Giữ bộ bài tách khỏi phần tĩnh để ẩn khi hết bài.
+      for (let j = 0; j < 6; j++) {
+        const sheet = new THREE.Mesh(RB(2.5, .09, 3.5, .04), M(j % 2 ? 0xffe5a1 : 0x54218a));
+        sheet.position.y = .05 + j * .095; sheet.rotation.y = (5 - j) * .032;
+        sheet.castShadow = true; deck.add(sheet);
+      }
+      const lid = new THREE.Mesh(new THREE.PlaneGeometry(2.46, 3.46), backMat);
+      lid.rotation.x = -Math.PI / 2; lid.position.y = .575; deck.add(lid);
       function bakeIn(root, skip = null) {
         root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), rel = new THREE.Matrix4(), G = new Map(), kill = [];
         root.traverse(o => {
@@ -980,39 +1392,39 @@
         win: () => [[0, 0], [4, .14], [7, .28], [12, .42], [9, .62], [12, .76], [16, .9], [19, 1.1]].forEach(([x, t]) => { tone(523 * st(x), .5, 'triangle', .09, null, t); tone(523 * st(x - 12), .5, 'sine', .05, null, t) })
       };
 
-//       /* ---------- physics ---------- */
-//       const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -32, 0) }); world.allowSleep = true;
-//       const dm = new CANNON.Material(), gm = new CANNON.Material();
-//       world.addContactMaterial(new CANNON.ContactMaterial(dm, gm, { friction: .3, restitution: .45 }));
-//       const GY = FL + .2;
-//       const ground = new CANNON.Body({ mass: 0, material: gm, shape: new CANNON.Plane() }); ground.quaternion.setFromEuler(-Math.PI / 2, 0, 0); ground.position.y = GY; world.addBody(ground);
-//       walls.forEach(([x, z, w, d]) => { const b = new CANNON.Body({ mass: 0, material: gm, shape: new CANNON.Box(new CANNON.Vec3(w / 2, 4, d / 2)) }); b.position.set(x, GY + 4, z); world.addBody(b) });
-//       const lid = new CANNON.Body({ mass: 0, material: gm, shape: new CANNON.Plane() }); lid.quaternion.setFromEuler(Math.PI / 2, 0, 0); lid.position.y = GY + 7; world.addBody(lid);
-// 
-//       /* ---------- dice (rounded) ---------- */
-//       const VALS = [1, 6, 2, 5, 3, 4];
-//       const pip = { 1: [[.5, .5]], 2: [[.27, .27], [.73, .73]], 3: [[.25, .25], [.5, .5], [.75, .75]], 4: [[.27, .27], [.73, .27], [.27, .73], [.73, .73]], 5: [[.27, .27], [.73, .27], [.5, .5], [.27, .73], [.73, .73]], 6: [[.27, .24], [.73, .24], [.27, .5], [.73, .5], [.27, .76], [.73, .76]] };
-//       const faceMat = v => {
-//         const [c, g] = cnv(256); const gr = g.createRadialGradient(96, 86, 10, 128, 128, 210); gr.addColorStop(0, '#f23a4e'); gr.addColorStop(1, '#9c1226'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-//         const R = v === 1 ? 38 : 24; pip[v].forEach(([x, y]) => { g.fillStyle = 'rgba(80,0,15,.45)'; g.beginPath(); g.arc(x * 256 + 2, y * 256 + 4, R, 0, 7); g.fill(); g.fillStyle = v === 1 ? '#ffc93c' : '#ffffff'; g.beginPath(); g.arc(x * 256, y * 256, R, 0, 7); g.fill() });
-//         const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: .32, envMap: env, envMapIntensity: .4 })
-//       };
-//       const DS = 1.1;
-//       const dmats = VALS.map(faceMat);
-//       world.addContactMaterial(new CANNON.ContactMaterial(dm, dm, { friction: .2, restitution: .5 }));
-//       const dice = [-1, 1].map(s => {
-//         const m = new THREE.Mesh(new RoundedBoxGeometry(DS, DS, DS, 3, .17), dmats); m.castShadow = m.receiveShadow = true; scene.add(m);
-//         const b = new CANNON.Body({ mass: 1, material: dm, shape: new CANNON.Box(new CANNON.Vec3(DS / 2, DS / 2, DS / 2)), sleepSpeedLimit: .2, sleepTimeLimit: .35, angularDamping: .15, linearDamping: .05 });
-//         b.addEventListener('collide', e => { const v = Math.abs(e.contact.getImpactVelocityAlongNormal()), now = performance.now(); if (rolling && v > 1.5 && now - lastClack > 35) { lastClack = now; SFX.clack(Math.min(1, v / 14)) } });
-//         b.position.set(TX + s * 1.2, GY + DS / 2, TZ); world.addBody(b); return { m, b, s }
-//       });
-//       const AX = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(a => new CANNON.Vec3(...a));
-//       const topFace = b => { let best = -9, v = 1; AX.forEach((a, i) => { const w = b.quaternion.vmult(a); if (w.y > best) { best = w.y; v = VALS[i] } }); return v };
-//       let active = dice;
-//       function setDice(n) { dice.forEach((d, j) => { const on = j < n, has = world.bodies.includes(d.b); d.m.visible = on; if (on && !has) world.addBody(d.b); if (!on && has) world.removeBody(d.b) }); active = dice.slice(0, n) }
-//       const flat = b => Math.max(...AX.map(a => b.quaternion.vmult(a).y)) >= .9;
-// 
-//       /* ---------- characters ---------- */
+      //       /* ---------- physics ---------- */
+      //       const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -32, 0) }); world.allowSleep = true;
+      //       const dm = new CANNON.Material(), gm = new CANNON.Material();
+      //       world.addContactMaterial(new CANNON.ContactMaterial(dm, gm, { friction: .3, restitution: .45 }));
+      //       const GY = FL + .2;
+      //       const ground = new CANNON.Body({ mass: 0, material: gm, shape: new CANNON.Plane() }); ground.quaternion.setFromEuler(-Math.PI / 2, 0, 0); ground.position.y = GY; world.addBody(ground);
+      //       walls.forEach(([x, z, w, d]) => { const b = new CANNON.Body({ mass: 0, material: gm, shape: new CANNON.Box(new CANNON.Vec3(w / 2, 4, d / 2)) }); b.position.set(x, GY + 4, z); world.addBody(b) });
+      //       const lid = new CANNON.Body({ mass: 0, material: gm, shape: new CANNON.Plane() }); lid.quaternion.setFromEuler(Math.PI / 2, 0, 0); lid.position.y = GY + 7; world.addBody(lid);
+      //
+      //       /* ---------- dice (rounded) ---------- */
+      //       const VALS = [1, 6, 2, 5, 3, 4];
+      //       const pip = { 1: [[.5, .5]], 2: [[.27, .27], [.73, .73]], 3: [[.25, .25], [.5, .5], [.75, .75]], 4: [[.27, .27], [.73, .27], [.27, .73], [.73, .73]], 5: [[.27, .27], [.73, .27], [.5, .5], [.27, .73], [.73, .73]], 6: [[.27, .24], [.73, .24], [.27, .5], [.73, .5], [.27, .76], [.73, .76]] };
+      //       const faceMat = v => {
+      //         const [c, g] = cnv(256); const gr = g.createRadialGradient(96, 86, 10, 128, 128, 210); gr.addColorStop(0, '#f23a4e'); gr.addColorStop(1, '#9c1226'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      //         const R = v === 1 ? 38 : 24; pip[v].forEach(([x, y]) => { g.fillStyle = 'rgba(80,0,15,.45)'; g.beginPath(); g.arc(x * 256 + 2, y * 256 + 4, R, 0, 7); g.fill(); g.fillStyle = v === 1 ? '#ffc93c' : '#ffffff'; g.beginPath(); g.arc(x * 256, y * 256, R, 0, 7); g.fill() });
+      //         const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: .32, envMap: env, envMapIntensity: .4 })
+      //       };
+      //       const DS = 1.1;
+      //       const dmats = VALS.map(faceMat);
+      //       world.addContactMaterial(new CANNON.ContactMaterial(dm, dm, { friction: .2, restitution: .5 }));
+      //       const dice = [-1, 1].map(s => {
+      //         const m = new THREE.Mesh(new RoundedBoxGeometry(DS, DS, DS, 3, .17), dmats); m.castShadow = m.receiveShadow = true; scene.add(m);
+      //         const b = new CANNON.Body({ mass: 1, material: dm, shape: new CANNON.Box(new CANNON.Vec3(DS / 2, DS / 2, DS / 2)), sleepSpeedLimit: .2, sleepTimeLimit: .35, angularDamping: .15, linearDamping: .05 });
+      //         b.addEventListener('collide', e => { const v = Math.abs(e.contact.getImpactVelocityAlongNormal()), now = performance.now(); if (rolling && v > 1.5 && now - lastClack > 35) { lastClack = now; SFX.clack(Math.min(1, v / 14)) } });
+      //         b.position.set(TX + s * 1.2, GY + DS / 2, TZ); world.addBody(b); return { m, b, s }
+      //       });
+      //       const AX = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(a => new CANNON.Vec3(...a));
+      //       const topFace = b => { let best = -9, v = 1; AX.forEach((a, i) => { const w = b.quaternion.vmult(a); if (w.y > best) { best = w.y; v = VALS[i] } }); return v };
+      //       let active = dice;
+      //       function setDice(n) { dice.forEach((d, j) => { const on = j < n, has = world.bodies.includes(d.b); d.m.visible = on; if (on && !has) world.addBody(d.b); if (!on && has) world.removeBody(d.b) }); active = dice.slice(0, n) }
+      //       const flat = b => Math.max(...AX.map(a => b.quaternion.vmult(a).y)) >= .9;
+      //
+      //       /* ---------- characters ---------- */
       const ringM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc93c).multiplyScalar(2.6) });
       toks = P.map((p, i) => {
         const g = new THREE.Group(), body = new THREE.Group(); g.add(body); ST = true; CAST = true;
@@ -1034,12 +1446,12 @@
       });
       const OFF = [[-.55, -.55], [.55, -.55], [-.55, .55], [.55, .55]];
       const spot = (i, k) => { const t = tileTop[k]; return new THREE.Vector3(t.x + OFF[i][0], t.y, t.z + OFF[i][1]) };
-      const face = (i, k) => { const a = tileTop[Math.min(k + 1, N - 1)], b = tileTop[Math.max(k - 1, 0)]; toks[i].g.rotation.y = Math.atan2(a.x - b.x, a.z - b.z) };
-      const reset = () => toks.forEach((t, i) => { t.pos = 0; t.home = false; t.g.position.copy(spot(i, 0)); face(i, 0); t.body.scale.set(1, 1, 1); setProg(i) });
+      const face = (i, k) => { const a = tileTop[Math.min(k + 1, N)], b = tileTop[Math.max(k - 1, 0)]; toks[i].g.rotation.y = Math.atan2(a.x - b.x, a.z - b.z) };
+      const reset = () => toks.forEach((t, i) => { t.reached = 0; t.pos = 0; t.home = false; t.g.position.copy(spot(i, 0)); face(i, 0); t.body.scale.set(1, 1, 1); setProg(i) });
 
       /* ---------- tile highlights (path preview) ---------- */
       const hlTex = (() => { const [c, g] = cnv(128); g.shadowColor = '#fff'; g.shadowBlur = 14; g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.roundRect(14, 14, 100, 100, 14); g.stroke(); g.shadowBlur = 0; g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(18, 18, 92, 92); return new THREE.CanvasTexture(c) })();
-      const hlGeo = new THREE.PlaneGeometry(2.9, 2.9); hlGeo.rotateX(-Math.PI / 2);
+      const hlGeo = new THREE.PlaneGeometry(2.23, 2.23); hlGeo.rotateX(-Math.PI / 2);
       const GOLD = new THREE.Color(0xffd34d), ICE = new THREE.Color(0x7fd0ff);
       const hl = tileTop.map(p => {
         const m = new THREE.Mesh(hlGeo, new THREE.MeshBasicMaterial({ map: hlTex, color: GOLD, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -1089,7 +1501,7 @@
         await anim(.12, k => { const s = Math.sin(k * Math.PI) * .18; t.body.scale.set(1 + s, 1 - s, 1 + s) }); t.jumping = false
       }
       async function hop(i, dir, slide = false) {
-        const t = toks[i]; t.pos = Math.max(0, Math.min(N - 1, t.pos + dir)); if (!slide) SFX.hop(t.pos); const to = spot(i, t.pos);
+        const t = toks[i]; t.pos = Math.max(0, Math.min(N, t.pos + dir)); if (!slide) SFX.hop(t.pos); const to = spot(i, t.pos);
         await jump(i, to, slide ? .3 : .26, slide ? .15 : 1, slide); if (dir < 0 && !slide) face(i, t.pos); landTile(t.pos); setProg(i)
       }
 
@@ -1098,56 +1510,197 @@
       const msgEl = $('#msg');
       const msg = s => { msgEl.textContent = s; if (!RM) msgEl.animate([{ transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 280, easing: 'cubic-bezier(.3,1.6,.5,1)' }) };
       function setTurn() { P.forEach((_, i) => { $('#c' + i).classList.toggle('on', i === turn); toks[i].ring.visible = i === turn }); msg(`Lượt của ${P[turn].n}: nhập số ô muốn đi`); SFX.turn() }
+
+      const stage = $('#drawStage'), hand = $('#hand'), promptEl = $('#prompt');
+      stage.oncancel = e => e.preventDefault();
+      const fly = (el, frames, duration, delay = 0) => RM ? Promise.resolve() :
+        el.animate(frames, { duration, delay, easing: 'cubic-bezier(.22,.8,.28,1)', fill: 'backwards' }).finished;
+
+      async function drawCard(i) {
+        if (!remaining.length) { msg('Đã hết bài Ấy!'); await wait(1100); return null }
+        clearFocus();
+        await wait(RM ? 0 : 850);
+        const offer = remaining.slice();
+        for (let k = offer.length - 1; k > 0; k--) {
+          const j = Math.floor(Math.random() * (k + 1));
+          [offer[k], offer[j]] = [offer[j], offer[k]];
+        }
+        const buttons = offer.slice(0, 5).map((_, k) => {
+          const b = document.createElement('button');
+          b.className = 'draw'; b.disabled = true;
+          b.setAttribute('aria-label', 'Lá bài ' + (k + 1));
+          b.innerHTML = '<span class="side back">Ấy</span>';
+          hand.append(b); return b;
+        });
+        promptEl.textContent = 'Đội ' + P[i].n + '  ·  Chọn một lá bài';
+        stage.showModal(); SFX.ding();
+        function fromDeck(b) {
+          const p = lid.getWorldPosition(new THREE.Vector3()).project(cam);
+          const r = b.getBoundingClientRect();
+          const x = (1 + p.x) * innerWidth / 2 - r.left - r.width / 2;
+          const y = (1 - p.y) * innerHeight / 2 - r.top - r.height / 2;
+          return { transform: 'translate(' + x + 'px,' + y + 'px) scale(.32) rotate(-12deg)', opacity: .3 };
+        }
+        const rest = { transform: 'none', opacity: 1 };
+        await Promise.all(buttons.map((b, k) => fly(b, [fromDeck(b), rest], 510, k * 85)));
+        const chosen = await new Promise(resolve => {
+          buttons.forEach(b => { b.disabled = false; b.onclick = () => resolve(b) });
+          buttons[0].focus({ preventScroll: true });
+        });
+        const card = offer[buttons.indexOf(chosen)];
+        buttons.forEach(b => { b.disabled = true; b.onclick = null });
+        promptEl.hidden = true;
+        const before = chosen.getBoundingClientRect();
+        // Giữ nguyên vị trí các lá còn lại trong lúc lá đã chọn bay ra giữa.
+        const spacer = chosen.cloneNode(true); spacer.style.visibility = 'hidden';
+        chosen.replaceWith(spacer); stage.append(chosen); chosen.classList.add('chosen');
+        const after = chosen.getBoundingClientRect();
+        SFX.turn();
+        await Promise.all(buttons.map(b => b === chosen ?
+          fly(b, [{
+            transform: 'translate(' + (before.x + before.width / 2 - innerWidth / 2) + 'px,' +
+              (before.y + before.height / 2 - innerHeight / 2) + 'px) scale(' + before.width / after.width + ')'
+          }, rest], 520)
+          : fly(b, [rest, fromDeck(b)], 420)));
+        hand.replaceChildren();
+        const reward = card.to != null ? 'Đến ô ' + card.to : (card.move > 0 ? 'Tiến ' : 'Lùi ') + Math.abs(card.move) + ' ô';
+        chosen.removeAttribute('aria-label');
+        chosen.insertAdjacentHTML('beforeend', '<span class="side front"><b>✦  ẤY  ✦</b><span></span><strong></strong><small>Bấm để thực hiện</small></span>');
+        chosen.querySelector('.front span').textContent = card.text;
+        chosen.querySelector('strong').textContent = reward;
+        const flipped = 'perspective(950px) rotateY(180deg)';
+        chosen.style.transform = flipped;
+        await fly(chosen, [{ transform: 'perspective(950px) rotateY(0deg)' }, { transform: flipped }], 560);
+        chosen.disabled = false; chosen.focus({ preventScroll: true });
+        await new Promise(resolve => chosen.onclick = resolve);
+        chosen.disabled = true;
+        remaining.splice(remaining.indexOf(card), 1);
+        deck.visible = remaining.length > 0;
+        SFX.ding();
+        await fly(chosen, [{ transform: flipped }, { transform: flipped + ' scale(1.1)', filter: 'brightness(1.6)' }, { transform: flipped + ' scale(.1) rotate(24deg)', opacity: 0 }], 480);
+        chosen.remove(); stage.close(); promptEl.hidden = false;
+        msg(P[i].n + ' · ' + reward);
+        return card;
+      }
+
+      let arrivals = [];
+      const activeTeams = () => P.map((_, i) => i).filter(i => !toks[i].home);
+      const results = $('#results');
+      results.oncancel = e => e.preventDefault();
+      function finishGame() {
+        if (busy || !started || over) return;
+        over = true; started = false;
+        $('#setup').hidden = $('#finish').hidden = true;
+        $('#roll').disabled = $('#goMove').disabled = true;
+        clearFocus(); toks.forEach(t => t.ring.visible = false);
+        const ranking = [...arrivals, ...activeTeams().sort((a, b) =>
+          toks[b].pos - toks[a].pos || toks[a].reached - toks[b].reached || order.indexOf(a) - order.indexOf(b))];
+        $('#ranks').innerHTML = ranking.map((i, k) => `
+          <li style="animation-delay:${(3 - k) * .35}s"><b>${['🥇 Nhất', '🥈 Nhì', '🥉 Ba', '④ Tư'][k]}</b>
+          <i style="background:${hex(i)}"></i><strong>${P[i].n}</strong>
+          <small>${toks[i].home ? '★ Về đích' : 'Ô ' + toks[i].pos}</small></li>`).join('');
+        results.showModal(); SFX.win(); party(CAVE_IN[1]);
+        if (!RM) for (let k = 0; k < 52; k++) {
+          const star = document.createElement('span'); star.className = 'sparkle'; star.textContent = k % 2 ? '★' : '✦';
+          star.style.cssText = `left:${Math.random() * 96}%;color:${hex(k % 4)};font-size:${12 + Math.random() * 22}px;animation-delay:${-Math.random() * 4}s;animation-duration:${2 + Math.random() * 3}s`;
+          results.append(star);
+        }
+      }
+      $('#finish').onclick = finishGame;
+      $('#again').onclick = () => {
+        results.close(); results.querySelectorAll('.sparkle').forEach(el => el.remove());
+        openSetup(true);
+      };
+      function lockTurn(value) {
+        busy = $('#finish').disabled = $('#roll').disabled = $('#goMove').disabled = value;
+      }
+      async function resolveTile(i) {
+        const t = toks[i];
+        // Thưởng và bẫy chỉ tính một lần. Nếu đáp xuống Ấy thì vẫn rút bài.
+        const s = special[t.pos];
+        if (s) {
+          tileFx(t.pos, s); msg(P[i].n + (s > 0 ? ' được tiến ' : ' bị lùi ') + Math.abs(s) + ' ô');
+          await wait(650);
+          for (let k = 1; k <= Math.abs(s); k++) lightTile(t.pos + Math.sign(s) * k, s > 0 ? GOLD : ICE);
+          for (let k = 0; k < Math.abs(s); k++) await hop(i, Math.sign(s), s < 0);
+          if (s < 0) face(i, t.pos);
+        }
+        while (ayTiles.has(t.pos)) {
+          const card = await drawCard(i);
+          if (!card) break;
+          const target = Math.max(0, Math.min(N, card.to ?? (t.pos + card.move)));
+          if (target === t.pos) break;
+          const dir = Math.sign(target - t.pos);
+          tileFx(t.pos, dir); lightTile(target, dir > 0 ? GOLD : ICE);
+          if (card.to != null) {
+            await jump(i, spot(i, target), .95, 4);
+            t.pos = target; landTile(target); setProg(i);
+          } else {
+            setFocus(t.g.position, .62, t.g);
+            while (t.pos !== target) await hop(i, dir, dir < 0);
+          }
+          face(i, target);
+        }
+      }
       async function roll() {
         if (busy || !started || !$('#setup').hidden) return;
         if (over) { openSetup(true); return }
         const n = Number($('#roll').value);
-        if (!Number.isInteger(n) || n < 1 || n > 24) { msg('Nhập số từ 1 đến 24 nhé'); $('#roll').focus(); return }
-        busy = true; $('#goMove').disabled = true; $('#roll').disabled = true;
+        if (!Number.isInteger(n) || n < 1 || n > N) { msg('Nhập số từ 1 đến 32 nhé'); $('#roll').focus(); return }
+        lockTurn(true);
         const i = turn, t = toks[i]; msg(`${P[i].n} đi ${n} ô!`);
         const big = $('#big'); big.textContent = String(n); big.classList.add('show'); SFX.ding(); await wait(450);
-        const steps = Math.min(n, N - 1 - t.pos); for (let k = 1; k <= steps; k++) { lightTile(t.pos + k, GOLD); if (!RM) await wait(55) }
+        const steps = Math.min(n, N - t.pos); for (let k = 1; k <= steps; k++) { lightTile(t.pos + k, GOLD); if (!RM) await wait(55) }
         await wait(RM ? 200 : 120); big.classList.remove('show'); setFocus(t.g.position, .62, t.g);
-        for (let k = 0; k < n && t.pos < N - 1; k++) await hop(i, 1);
-        const s = special[t.pos];
-        if (s) {
-          const lab = subOf(t.pos, s); tileFx(t.pos, s); msg(s > 0 ? `${lab}! ${P[i].n} được đi thêm ${s} ô` : `${lab}! ${P[i].n} bị lùi ${-s} ô`); await wait(650);
-          const c = s > 0 ? GOLD : ICE; for (let k = 1; k <= Math.abs(s); k++) { const kk = t.pos + Math.sign(s) * k; if (kk >= 0 && kk < N) lightTile(kk, c); if (!RM) await wait(55) }
-          for (let k = 0; k < Math.abs(s) && t.pos < N - 1; k++) await hop(i, Math.sign(s), s < 0);
-          if (s < 0) face(i, t.pos)
-        }
+        for (let k = 0; k < n && t.pos < N; k++) await hop(i, 1);
+
+        await resolveTile(i);
+        t.reached = performance.now();
         hl.forEach(h => h.hold = false);
-        if (t.pos === N - 1) {
-          t.ring.visible = false; msg(`${P[i].n} đã đi hết một vòng, nhảy vào hang đá!`); await wait(300);
-          setFocus(CAVE_T, .62, null, .32); await jump(i, CAVE_IN[i], 1.3, 5); t.home = true; over = true; starBoost = 1; setProg(i); party(new THREE.Vector3(0, .5, -2.6)); SFX.win();
-          for (let k = 0; k < 12; k++) setTimeout(firework, 300 + k * (RM ? 700 : 380)); autoSpin = RM ? 0 : .12;
-          msg(`${P[i].n} đã tới hang đá đầu tiên! Giáng sinh an lành!`); busy = false; $('#goMove').disabled = false; $('#roll').disabled = false; return
+        if (t.pos === N) {
+          t.ring.visible = false; msg(P[i].n + ' về đích thứ ' + (arrivals.length + 1) + '!');
+          setFocus(CAVE_T, .62, null, .32); await jump(i, CAVE_IN[i], 1.3, 5);
+          t.home = true; arrivals.push(i); starBoost = 1; setProg(i);
+          party(CAVE_IN[i]); SFX.star(); firework(); await wait(1100);
         }
-        ti++; await wait(250); clearFocus(); if (ti >= 4) { ti = 0; round++; busy = false; $('#goMove').disabled = false; $('#roll').disabled = false; openSetup(false); return } turn = order[ti]; setTurn(); busy = false; $('#goMove').disabled = false; $('#roll').disabled = false
-      }      function renderOrd() {
-        $('#teams').innerHTML = P.map((p, i) => { const k = pick.indexOf(i); return `<button class="tm${k >= 0 ? ' on' : ''}" data-i="${i}" aria-pressed="${k >= 0}"><i style="background:${hex(i)}"></i>${p.n}${k >= 0 ? `<span class="n">${k + 1}</span>` : ''}</button>` }).join('');
-        $('#ord').innerHTML = RULE.map((r, k) => { const i = pick[k]; return `<li><span class="n">${k + 1}</span>${i !== undefined ? `<i style="background:${hex(i)}"></i><span class="nm">${P[i].n}</span>` : '<span class="nm" style="color:#9a93ad">chưa chọn</span>'}<span class="rl">${r}</span></li>` }).join('');
+        ti++; await wait(250); clearFocus(); lockTurn(false);
+        if (arrivals.length === P.length) return finishGame();
+        if (ti >= order.length) {
+          round++; ti = 0;
+          if (activeTeams().length > 1) return openSetup(false);
+          order = activeTeams(); renderChips();
+        }
+        turn = order[ti]; setTurn();
+      }
+      function renderOrd() {
+        $('#teams').innerHTML = activeTeams().map(i => { const p = P[i]; const k = pick.indexOf(i); return `<button class="tm${k >= 0 ? ' on' : ''}" data-i="${i}" aria-pressed="${k >= 0}"><i style="background:${hex(i)}"></i>${p.n}${k >= 0 ? `<span class="n">${k + 1}</span>` : ''}</button>` }).join('');
+        $('#ord').innerHTML = RULE.slice(0, activeTeams().length).map((r, k) => { const i = pick[k]; return `<li><span class="n">${k + 1}</span>${i !== undefined ? `<i style="background:${hex(i)}"></i><span class="nm">${P[i].n}</span>` : '<span class="nm" style="color:#9a93ad">chưa chọn</span>'}<span class="rl">${r}</span></li>` }).join('');
         $('#err').textContent = ''
       }
       $('#teams').onclick = e => {
         const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, k = pick.indexOf(i);
-        if (k >= 0) pick.splice(k, 1); else { pick.push(i); if (pick.length === 3) pick.push(P.findIndex((_, j) => !pick.includes(j))) } renderOrd(); $(`#teams [data-i="${i}"]`).focus()
+        if (k >= 0) pick.splice(k, 1); else { pick.push(i); if (pick.length === activeTeams().length - 1) pick.push(activeTeams().find(j => !pick.includes(j))) } renderOrd(); $(`#teams [data-i="${i}"]`).focus()
       };
-      $('#shuf').onclick = () => { pick = [0, 1, 2, 3]; for (let k = 3; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1));[pick[k], pick[j]] = [pick[j], pick[k]] } renderOrd() };
+      $('#shuf').onclick = () => { pick = activeTeams(); for (let k = pick.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1));[pick[k], pick[j]] = [pick[j], pick[k]] } renderOrd() };
       $('#clr').onclick = () => { pick = []; renderOrd() };
       function openSetup(fresh) {
+        if (fresh) {
+          arrivals = []; remaining = AY_CARDS.slice(); deck.visible = true; reset();
+          round = 1; order = [0, 1, 2, 3]; renderChips();
+        }
         pendingNew = fresh; const r = fresh ? 1 : round; $('#sh').textContent = `Vòng ${r}: chọn thứ tự đi`; $('#go').textContent = `Bắt đầu vòng ${r}`;
         clearFocus(fresh ? 1 : null);
         P.forEach((_, i) => toks[i].ring.visible = false); msg(fresh ? 'Chọn thứ tự đi để bắt đầu' : `Hết vòng! Chọn thứ tự đi cho vòng ${r}`); pick = []; renderOrd(); $('#setup').hidden = false; $('#teams button').focus()
       }
       $('#go').onclick = () => {
-        if (pick.length < 4) { $('#err').textContent = 'Bấm chọn đủ 4 đội nhé'; return } order = pick.slice(); $('#setup').hidden = true; ti = 0; turn = order[0]; started = true;
+        if (pick.length < activeTeams().length) { $('#err').textContent = 'Bấm chọn đủ các đội nhé'; return } order = pick.slice(); $('#setup').hidden = true; ti = 0; turn = order[0]; started = true;
         if (pendingNew) { round = 1; over = false; reset(); $('#roll').value = '1' }
-        renderChips(); setTurn()
+        $('#finish').hidden = false; lockTurn(false);
+        renderChips(); arrivals.forEach(setProg); setTurn()
       };
       $('#goMove').onclick = roll;
       $('#roll').addEventListener('keydown', e => { if (e.key === 'Enter') roll() });
-      addEventListener('keydown', e => { if (e.code === 'Space' && $('#setup').hidden && document.activeElement !== $('#roll') && document.activeElement !== $('#goMove')) { e.preventDefault(); roll() } });
+      addEventListener('keydown', e => { if (e.code === 'Space' && $('#setup').hidden && !document.activeElement.matches('input,button')) { e.preventDefault(); roll() } });
 
       /* ---------- adaptive quality: step down if the device can't hold ~45 fps ---------- */
       let fAcc = 0, fN = 0, tier = 0, warmup = 4;
