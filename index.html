@@ -1545,7 +1545,6 @@
         await Promise.all(buttons.map((b, k) => fly(b, [fromDeck(b), rest], 510, k * 85)));
         const chosen = await new Promise(resolve => {
           buttons.forEach(b => { b.disabled = false; b.onclick = () => resolve(b) });
-          buttons[0].focus({ preventScroll: true });
         });
         const card = offer[buttons.indexOf(chosen)];
         buttons.forEach(b => { b.disabled = true; b.onclick = null });
