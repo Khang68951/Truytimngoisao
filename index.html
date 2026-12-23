@@ -1903,21 +1903,28 @@
         });
         // Keep five backs without reusing a spent card before the deck resets.
         const card = offer[buttons.indexOf(chosen) % offer.length];
+        // Keep the selected card still and preserve the hand layout during the return.
+        chosen.style.translate = getComputedStyle(chosen).translate;
+        chosen.style.transition = 'none';
         buttons.forEach(b => { b.disabled = true; b.onclick = null });
         promptEl.hidden = true;
+        await Promise.all(buttons.filter(b => b !== chosen).map(async (b, k) => {
+          await fly(b, [rest, fromDeck(b)], 500, k * 45);
+          b.style.visibility = 'hidden';
+        }));
+        if (!RM) await wait(140);
+
         const before = chosen.getBoundingClientRect();
-        // Giữ nguyên vị trí các lá còn lại trong lúc lá đã chọn bay ra giữa.
-        const spacer = chosen.cloneNode(true); spacer.style.visibility = 'hidden';
-        chosen.replaceWith(spacer); stage.append(chosen); chosen.classList.add('chosen');
+        stage.append(chosen);
+        hand.replaceChildren();
+        chosen.style.translate = '';
+        chosen.classList.add('chosen');
         const after = chosen.getBoundingClientRect();
         SFX.turn();
-        await Promise.all(buttons.map(b => b === chosen ?
-          fly(b, [{
-            transform: 'translate(' + (before.x + before.width / 2 - innerWidth / 2) + 'px,' +
-              (before.y + before.height / 2 - innerHeight / 2) + 'px) scale(' + before.width / after.width + ')'
-          }, rest], 520)
-          : fly(b, [rest, fromDeck(b)], 420)));
-        hand.replaceChildren();
+        await fly(chosen, [{
+          transform: 'translate(' + (before.x + before.width / 2 - innerWidth / 2) + 'px,' +
+            (before.y + before.height / 2 - innerHeight / 2) + 'px) scale(' + before.width / after.width + ')'
+        }, rest], 620);
         const reward = card.swap ? 'Đổi vị trí' : card.to === 0 ? 'Đi về ô bắt đầu' : card.to != null ? 'Đến ô ' + card.to : (card.move > 0 ? 'Tiến ' : 'Lùi ') + Math.abs(card.move) + ' ô';
         chosen.removeAttribute('aria-label');
         chosen.insertAdjacentHTML('beforeend', '<span class="side front"><b>✦  ẤY  ✦</b><span></span><strong></strong><small>Bấm để thực hiện</small></span>');
